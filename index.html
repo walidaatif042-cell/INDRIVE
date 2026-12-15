@@ -1,1 +1,3046 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>inDrive Maroc — Roule en confiance | Propose ton prix</title>
+  <meta name="description" content="Redécouvre le VTC au Maroc : propose ton prix à l'avance, choisis ton conducteur vérifié et partage ton trajet en direct. Casablanca, Rabat, Marrakech, Tanger, Fès." />
+  <meta name="theme-color" content="#0E0E0E" />
 
+  <!-- Open Graph & Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="inDrive Maroc — Roule en confiance." />
+  <meta property="og:description" content="Tu fixes ton prix, tu vérifies ton conducteur, tu partages ton trajet en direct. Une expérience pensée pour les jeunes au Maroc." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="inDrive Maroc — Roule en confiance." />
+
+  <!-- Favicon SVG original -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230E0E0E'/%3E%3Cpath d='M18 44V26a14 14 0 0 1 28 0v18' fill='none' stroke='%23C1F11D' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='31' r='5' fill='%23C1F11D'/%3E%3C/svg%3E" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "inDrive Maroc Concept",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "iOS, Android",
+    "description": "Concept de refonte digitale axé sur la confiance, la sécurité et la négociation transparente du tarif au Maroc."
+  }
+  </script>
+
+  <!-- Google Fonts : Display géométrique + Corps lisible + Support Arabe -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================= */
+    :root {
+      --bg: #0E0E0E;
+      --surface-1: #1B1B1B;
+      --surface-2: #2A2A2A;
+      --glass: rgba(27, 27, 27, 0.72);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-lime: rgba(193, 241, 29, 0.38);
+      --lime: #C1F11D;
+      --lime-deep: #8DB314;
+      --lime-glow: rgba(193, 241, 29, 0.22);
+      --white: #FFFFFF;
+      --muted: #B8B8B8;
+      --danger: #FF5D4D;
+      --font-display: 'Plus Jakarta Sans', 'Noto Kufi Arabic', system-ui, sans-serif;
+      --font-body: 'Inter', 'Noto Sans Arabic', system-ui, sans-serif;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --container: min(1200px, 100% - 40px);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--bg); color: var(--white); }
+    body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Motif Zellige marocain subtil en arrière-plan */
+    .zellige-bg {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C1F11D' stroke-opacity='0.045' stroke-width='1.2'%3E%3Cpath d='M36 6l8.5 21.5L66 36l-21.5 8.5L36 66l-8.5-21.5L6 36l21.5-8.5z'/%3E%3Ccircle cx='36' cy='36' r='6.5'/%3E%3Cpath d='M0 0l14 14M72 0L58 14M0 72l14-14M72 72L58 58'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { letter-spacing: 0; line-height: 1.25; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    svg { display: block; max-width: 100%; }
+
+    :focus-visible { outline: 2.5px solid var(--lime); outline-offset: 3px; border-radius: 8px; }
+
+    .wrap { width: var(--container); margin-inline: auto; }
+    .section { padding: clamp(72px, 10vw, 120px) 0; position: relative; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--lime);
+      margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--lime);
+      border-radius: 2px;
+    }
+    html[dir="rtl"] .eyebrow { letter-spacing: 0; }
+
+    .section-title {
+      font-size: clamp(2rem, 4.6vw, 3.4rem);
+      max-width: 18ch;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.14rem);
+      max-width: 58ch;
+    }
+
+    /* Boutons & Micro-interactions magnétiques */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s, border-color 0.25s;
+      position: relative;
+    }
+    .btn-lime {
+      background: var(--lime);
+      color: #0E0E0E;
+      box-shadow: 0 8px 28px rgba(193, 241, 29, 0.2);
+    }
+    .btn-lime:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(193, 241, 29, 0.34);
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--white);
+      backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover {
+      border-color: var(--lime);
+      background: rgba(193, 241, 29, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Cartes Glassmorphism */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(42, 42, 42, 0.65), rgba(27, 27, 27, 0.85));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(14px);
+      transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+    .glass-card:hover {
+      border-color: rgba(193, 241, 29, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Curseur personnalisé desktop */
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.3s, width 0.25s, height 0.25s, border-color 0.25s;
+    }
+    .cursor-dot { width: 6px; height: 6px; background: var(--lime); }
+    .cursor-ring { width: 34px; height: 34px; border: 1.5px solid rgba(193, 241, 29, 0.45); }
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-active .cursor-dot, .cursor-active .cursor-ring { opacity: 1; }
+      .cursor-hover .cursor-ring { width: 52px; height: 52px; border-color: var(--lime); background: rgba(193, 241, 29, 0.06); }
+    }
+
+    /* =========================================================================
+       2. NAVBAR STICKY
+       ========================================================================= */
+    .navbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s, border-color 0.35s, backdrop-filter 0.35s;
+    }
+    .navbar.scrolled {
+      background: rgba(14, 14, 14, 0.84);
+      backdrop-filter: blur(16px);
+      border-color: var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.38rem;
+      letter-spacing: -0.04em;
+      direction: ltr;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--lime);
+      color: #0E0E0E;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px var(--lime-glow);
+    }
+    .brand span b { color: var(--lime); }
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-toggle {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--white);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .lang-toggle:hover { border-color: var(--lime); color: var(--lime); }
+
+    .burger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      place-items: center;
+    }
+    .burger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--white);
+      position: relative;
+      transition: 0.25s;
+    }
+    .burger span::before, .burger span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 20px;
+      height: 2px;
+      background: var(--white);
+      transition: 0.25s;
+    }
+    .burger span::before { top: -6px; }
+    .burger span::after { top: 6px; }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 76px 0 auto;
+      background: rgba(14, 14, 14, 0.97);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 99;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .mobile-menu a:hover { background: var(--surface-1); color: var(--white); }
+
+    @media (max-width: 960px) {
+      .nav-links, .nav-desktop-cta { display: none; }
+      .burger { display: grid; }
+    }
+
+    /* =========================================================================
+       3. HERO SECTION & ANIMATED PHONE MOCKUP
+       ========================================================================= */
+    .hero {
+      padding: 138px 0 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Mesh lumineux animé */
+    .hero-mesh {
+      position: absolute;
+      inset: -20% -10% auto;
+      height: 680px;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(193, 241, 29, 0.16), transparent 45%),
+        radial-gradient(circle at 20% 60%, rgba(141, 179, 20, 0.11), transparent 50%);
+      filter: blur(30px);
+      pointer-events: none;
+      animation: meshFloat 12s ease-in-out infinite alternate;
+    }
+    @keyframes meshFloat {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(24px) scale(1.05); }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6.4vw, 5.2rem);
+      margin-bottom: 20px;
+    }
+    .hero h1 .accent {
+      color: var(--lime);
+      position: relative;
+      display: inline-block;
+    }
+    .hero-lead {
+      font-size: clamp(1.06rem, 1.6vw, 1.24rem);
+      color: var(--muted);
+      max-width: 50ch;
+      margin-bottom: 32px;
+    }
+
+    /* Boutons Stores stylisés */
+    .store-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 22px;
+      border-radius: 16px;
+      text-align: start;
+      transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s;
+    }
+    .store-btn small { display: block; font-size: 0.7rem; font-weight: 600; opacity: 0.8; line-height: 1.1; }
+    .store-btn strong { display: block; font-family: var(--font-display); font-size: 1.02rem; font-weight: 800; line-height: 1.2; }
+
+    /* Bandeau de confiance Hero */
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    .trust-pill svg { color: var(--lime); flex-shrink: 0; }
+
+    /* Mockup Téléphone Flottant Hero */
+    .hero-phone-wrap {
+      perspective: 1000px;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-phone {
+      width: min(350px, 100%);
+      background: #070707;
+      border-radius: 44px;
+      padding: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75), 0 0 50px rgba(193, 241, 29, 0.12);
+      transition: transform 0.2s ease-out;
+      animation: phoneBob 5.5s ease-in-out infinite;
+    }
+    @keyframes phoneBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .phone-screen {
+      background: var(--surface-1);
+      border-radius: 34px;
+      overflow: hidden;
+    }
+    .phone-map {
+      height: 180px;
+      position: relative;
+      background: #141914;
+    }
+    .phone-route-dash {
+      stroke-dasharray: 7 7;
+      animation: routeFlow 1.4s linear infinite;
+    }
+    @keyframes routeFlow { to { stroke-dashoffset: -28; } }
+    .map-badge {
+      position: absolute;
+      top: 12px;
+      inset-inline-start: 12px;
+      background: rgba(14, 14, 14, 0.88);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 10px var(--lime);
+      animation: pulseDot 1.6s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.5; }
+    }
+
+    .phone-body { padding: 16px; }
+    .phone-fare-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      padding: 12px 14px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-lime);
+    }
+    .phone-fare-bar span { font-size: 0.78rem; color: var(--muted); }
+    .phone-fare-bar strong { font-family: var(--font-display); font-size: 1.35rem; color: var(--lime); }
+
+    .hero-offer-feed { display: grid; gap: 8px; min-height: 156px; }
+    .mini-offer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      animation: offerSlideIn 0.45s var(--ease) both;
+    }
+    @keyframes offerSlideIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: none; }
+    }
+    .mini-av {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: #0E0E0E;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .mini-info { flex: 1; font-size: 0.78rem; line-height: 1.3; }
+    .mini-info b { font-size: 0.85rem; color: var(--white); }
+    .mini-info small { color: var(--muted); display: block; }
+    .mini-price { font-family: var(--font-display); font-weight: 800; color: var(--lime); font-size: 0.98rem; }
+
+    @media (max-width: 960px) {
+      .hero { padding-top: 112px; }
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================================
+       4. TROIS ANGOISSES, UNE RÉPONSE (FLIP CARDS)
+       ========================================================================= */
+    .fears-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .flip-card {
+      perspective: 1100px;
+      min-height: 290px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease);
+    }
+    .flip-card:hover .flip-inner,
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-front {
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .flip-back {
+      background: linear-gradient(150deg, #212b0d, var(--surface-1) 70%);
+      border: 1.5px solid var(--lime);
+      transform: rotateY(180deg);
+      box-shadow: 0 20px 50px rgba(193, 241, 29, 0.14);
+    }
+    .flip-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .flip-front .flip-tag { background: rgba(255, 93, 77, 0.14); color: #FF8A7E; }
+    .flip-back .flip-tag { background: rgba(193, 241, 29, 0.16); color: var(--lime); }
+    .flip-front h3, .flip-back h3 { font-size: 1.4rem; margin: 14px 0 10px; }
+    .flip-front p, .flip-back p { color: var(--muted); font-size: 0.95rem; }
+    .flip-hint {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--lime);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (max-width: 900px) { .fears-grid { grid-template-columns: 1fr; } }
+
+    /* =========================================================================
+       5. CENTRE DE SÉCURITÉ INTERACTIF
+       ========================================================================= */
+    .safety-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 24px;
+      margin-top: 48px;
+      align-items: stretch;
+    }
+    .safety-tabs {
+      display: grid;
+      gap: 10px;
+    }
+    .safety-tab {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: start;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      transition: 0.25s var(--ease);
+    }
+    .safety-tab:hover { border-color: rgba(193, 241, 29, 0.35); }
+    .safety-tab[aria-selected="true"] {
+      background: linear-gradient(90deg, rgba(193, 241, 29, 0.12), var(--surface-1));
+      border-color: var(--lime);
+    }
+    .safety-tab-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .safety-tab[aria-selected="true"] .safety-tab-icon {
+      background: var(--lime);
+      color: #0E0E0E;
+    }
+    .safety-tab b { display: block; font-size: 1rem; margin-bottom: 2px; }
+    .safety-tab span { display: block; font-size: 0.84rem; color: var(--muted); }
+
+    .safety-stage {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+    }
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(193, 241, 29, 0.12);
+      color: var(--lime);
+      font-size: 0.78rem;
+      font-weight: 700;
+      width: fit-content;
+      margin-bottom: 16px;
+    }
+    .plate-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: #0E0E0E;
+      border: 2px solid #0E0E0E;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-family: ui-monospace, Menlo, monospace;
+      font-weight: 800;
+      font-size: 1.05rem;
+      direction: ltr;
+    }
+    .sos-hold-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--danger);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .sos-hold-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    html[dir="rtl"] .sos-hold-fill { inset: 0 0 0 auto; }
+    .sos-hold-btn span { position: relative; z-index: 1; }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border-radius: 14px;
+      margin-bottom: 8px;
+    }
+    .toggle-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+    }
+    .toggle-pill.active {
+      background: var(--lime);
+      color: #0E0E0E;
+      border-color: var(--lime);
+    }
+
+    @media (max-width: 900px) { .safety-layout { grid-template-columns: 1fr; } }
+
+    /* =========================================================================
+       6. SIMULATEUR "VOUS PROPOSEZ LE PRIX"
+       ========================================================================= */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .sim-panel { padding: 30px; }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .sim-select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--white);
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .pay-pills { display: flex; gap: 10px; margin-bottom: 24px; }
+    .pay-pill {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .pay-pill[aria-pressed="true"] {
+      border-color: var(--lime);
+      color: var(--lime);
+      background: rgba(193, 241, 29, 0.08);
+    }
+
+    .price-hero-box {
+      text-align: center;
+      background: rgba(14, 14, 14, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .price-big {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: var(--lime);
+      line-height: 1;
+    }
+    .price-big small { font-size: 1.1rem; color: var(--muted); margin-inline-start: 6px; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--lime) var(--fill, 50%), var(--surface-2) var(--fill, 50%));
+      margin: 14px 0 8px;
+    }
+    html[dir="rtl"] input[type="range"] {
+      background: linear-gradient(-90deg, var(--lime) var(--fill, 50%), var(--surface-2) var(--fill, 50%));
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 5px solid var(--lime);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+      cursor: grab;
+    }
+
+    .chance-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      font-size: 0.86rem;
+    }
+    .chance-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .chance-fill {
+      height: 100%;
+      width: 75%;
+      background: var(--lime);
+      transition: width 0.3s, background 0.3s;
+    }
+
+    .offers-list { display: grid; gap: 12px; }
+    .offer-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      animation: offerSlideIn 0.35s var(--ease) both;
+    }
+    .offer-card.match { border-color: rgba(193, 241, 29, 0.35); }
+    .offer-driver { display: flex; align-items: center; gap: 12px; }
+    .offer-av {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: #0E0E0E;
+      font-family: var(--font-display);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .offer-meta b { display: block; font-size: 0.98rem; }
+    .offer-meta small { color: var(--muted); font-size: 0.82rem; display: block; }
+    .offer-right { text-align: end; display: flex; align-items: center; gap: 12px; }
+    .offer-amount { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--lime); }
+    .offer-amount.counter { color: #FFFFFF; }
+    .accept-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: #0E0E0E;
+      font-weight: 800;
+      font-size: 0.84rem;
+      transition: transform 0.2s;
+    }
+    .accept-btn:hover { transform: scale(1.04); }
+
+    .ride-confirmed {
+      padding: 24px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(193, 241, 29, 0.14), var(--surface-2));
+      border: 1.5px solid var(--lime);
+      animation: offerSlideIn 0.4s var(--ease);
+    }
+
+    @media (max-width: 900px) { .sim-grid { grid-template-columns: 1fr; } }
+
+    /* =========================================================================
+       7. APP TOUR CAROUSEL (5 ÉCRANS)
+       ========================================================================= */
+    .tour-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .tour-controls { display: flex; gap: 10px; }
+    .circle-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-1);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      transition: 0.2s;
+    }
+    .circle-btn:hover { border-color: var(--lime); color: var(--lime); }
+
+    .tour-viewport { overflow: hidden; }
+    .tour-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc(33.333% - 14px);
+      gap: 20px;
+      transition: transform 0.5s var(--ease);
+    }
+    .tour-slide {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .tour-slide.active { border-color: var(--lime); }
+    .mock-frame {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 28px;
+      background: #0A0A0A;
+      border: 1.5px solid var(--border);
+      padding: 10px;
+      margin-bottom: 18px;
+    }
+    .tour-slide h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .tour-slide p { font-size: 0.88rem; color: var(--muted); }
+
+    .tour-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .tour-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      transition: width 0.3s, background 0.3s;
+    }
+    .tour-dot.active { width: 28px; background: var(--lime); }
+
+    @media (max-width: 960px) { .tour-track { grid-auto-columns: calc(50% - 10px); } }
+    @media (max-width: 620px) { .tour-track { grid-auto-columns: 100%; } }
+
+    /* =========================================================================
+       8. LECTEUR VIDÉO CINÉMATIQUE
+       ========================================================================= */
+    .cinema-box {
+      margin-top: 40px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #070707;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+    }
+    .cinema-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      min-height: 300px;
+      background: radial-gradient(circle at 50% 40%, #1d260b, #090909 75%);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .cinema-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cinema-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(14,14,14,0.35), rgba(14,14,14,0.82));
+      transition: opacity 0.35s;
+    }
+    .cinema-overlay.hidden { opacity: 0; pointer-events: none; }
+    .big-play {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--lime);
+      color: #0E0E0E;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 40px rgba(193, 241, 29, 0.45);
+      margin-bottom: 18px;
+      transition: transform 0.25s var(--ease);
+    }
+    .big-play:hover { transform: scale(1.08); }
+
+    /* Storyboard animé de secours si promo.mp4 n'est pas encore présent */
+    .storyboard-live {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      text-align: center;
+      background: radial-gradient(circle at 30% 30%, rgba(193, 241, 29, 0.18), #0B0B0B 72%);
+    }
+    .storyboard-live.active { display: flex; }
+    .sb-caption {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3.4vw, 2.4rem);
+      font-weight: 800;
+      max-width: 24ch;
+      margin-top: 14px;
+    }
+
+    .cinema-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      background: var(--surface-1);
+      border-top: 1px solid var(--border);
+    }
+    .cinema-progress {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .cinema-progress i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: var(--lime);
+      transition: width 0.2s linear;
+    }
+
+    /* =========================================================================
+       9. COMMENT ÇA MARCHE (3 ÉTAPES) & TÉMOIGNAGES
+       ========================================================================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .step-card { padding: 30px; position: relative; overflow: hidden; }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 3.4rem;
+      font-weight: 800;
+      color: rgba(193, 241, 29, 0.16);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .step-card h3 { font-size: 1.32rem; margin-bottom: 10px; }
+    .step-card p { color: var(--muted); font-size: 0.95rem; }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 44px 0 28px;
+    }
+    .metric-box {
+      padding: 22px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+    }
+    .metric-box strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      color: var(--lime);
+    }
+    .metric-box span { font-size: 0.88rem; color: var(--muted); }
+
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .voice-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .voice-quote { font-size: 1.02rem; line-height: 1.65; }
+    .voice-author { display: flex; align-items: center; gap: 12px; }
+    .voice-author b { display: block; font-size: 0.95rem; }
+    .voice-author small { color: var(--muted); font-size: 0.82rem; }
+
+    @media (max-width: 900px) {
+      .steps-grid, .metrics-strip, .voices-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =========================================================================
+       10. FAQ ACCORDION & FINAL CTA
+       ========================================================================= */
+    .faq-list { max-width: 840px; margin-top: 40px; display: grid; gap: 12px; }
+    .faq-item {
+      border-radius: var(--radius-md);
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      text-align: start;
+      font-weight: 700;
+      font-size: 1.04rem;
+    }
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--lime); color: #0E0E0E; }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s var(--ease);
+    }
+    .faq-a p { padding: 0 24px 22px; color: var(--muted); font-size: 0.95rem; }
+
+    .final-cta {
+      text-align: center;
+      padding: 72px 28px;
+      border-radius: 32px;
+      background: linear-gradient(155deg, rgba(193, 241, 29, 0.14), var(--surface-1) 65%);
+      border: 1px solid var(--border-lime);
+    }
+    .final-cta h2 {
+      font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+      max-width: 16ch;
+      margin: 0 auto 18px;
+    }
+    .final-cta p {
+      color: var(--muted);
+      max-width: 48ch;
+      margin: 0 auto 30px;
+      font-size: 1.1rem;
+    }
+    .final-cta .store-buttons { justify-content: center; margin-bottom: 0; }
+
+    /* =========================================================================
+       11. FOOTER & MODALE DE TÉLÉCHARGEMENT
+       ========================================================================= */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 44px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
+    .footer-links a:hover { color: var(--white); }
+    .socials { display: flex; gap: 10px; }
+    .socials a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      transition: 0.2s;
+    }
+    .socials a:hover { border-color: var(--lime); color: var(--lime); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 20px;
+      font-size: 0.82rem;
+    }
+
+    /* Modale de téléchargement corrigée et améliorée */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s, visibility 0.25s;
+    }
+    .modal-backdrop.open { opacity: 1; visibility: visible; }
+    .modal-box {
+      width: min(460px, 100%);
+      background: var(--surface-1);
+      border: 1px solid var(--border-lime);
+      border-radius: 28px;
+      padding: 28px;
+      position: relative;
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.3s var(--ease);
+    }
+    .modal-backdrop.open .modal-box { transform: none; }
+    .modal-close-x {
+      position: absolute;
+      top: 18px;
+      inset-inline-end: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+    .modal-close-x:hover { background: var(--lime); color: #0E0E0E; }
+
+    .qr-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin: 18px 0;
+    }
+    .qr-svg {
+      width: 92px;
+      height: 92px;
+      background: #FFFFFF;
+      padding: 8px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Animations Reveal & Toast */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      background: var(--white);
+      color: #0E0E0E;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s var(--ease);
+      z-index: 300;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="zellige-bg">
+  <!-- Curseur desktop subtil -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- =========================================================================
+       1. NAVBAR STICKY
+       ========================================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="inDrive Maroc">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 18V11a7 7 0 0 1 14 0v7" stroke="#0E0E0E" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="12" cy="13" r="2.5" fill="#0E0E0E"/>
+          </svg>
+        </span>
+        <span>in<b>Drive</b></span>
+        <span class="brand-tag" data-i18n="navTag">Maroc</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#angoisses" data-i18n="navWhy">Pourquoi nous</a></li>
+        <li><a href="#securite" data-i18n="navSafety">Sécurité</a></li>
+        <li><a href="#simulateur" data-i18n="navPrice">Ton prix</a></li>
+        <li><a href="#apercu" data-i18n="navTour">L'app</a></li>
+        <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Changer de langue">العربية</button>
+        <button type="button" class="btn btn-lime nav-desktop-cta open-download magnetic" data-i18n="navCta">Télécharger l'app</button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navigation mobile">
+    <a href="#angoisses" data-i18n="navWhy">Pourquoi nous</a>
+    <a href="#securite" data-i18n="navSafety">Sécurité</a>
+    <a href="#simulateur" data-i18n="navPrice">Ton prix</a>
+    <a href="#apercu" data-i18n="navTour">L'app</a>
+    <a href="#faq" data-i18n="navFaq">FAQ</a>
+    <button type="button" class="btn btn-lime open-download" data-i18n="navCta">Télécharger l'app</button>
+  </nav>
+
+  <main id="top">
+    <!-- =========================================================================
+         2. HERO SECTION
+         ========================================================================= -->
+    <section class="hero">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="heroEyebrow">Casablanca · Rabat · Marrakech · Tanger · Fès</span>
+          <h1 data-i18n-html="heroTitle">Roule en <span class="accent">confiance.</span></h1>
+          <p class="hero-lead" data-i18n="heroSub">
+            Tu proposes ton tarif avant de monter, tu choisis un conducteur vérifié et tes proches suivent ton trajet en direct. Fini le stress du retour de la fac ou d'une soirée.
+          </p>
+
+          <div class="store-buttons">
+            <button type="button" class="btn btn-lime store-btn open-download magnetic">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.5 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-2-1.5-.1-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1.9-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2-.1 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.7-1-2.7-3.8zM14.1 5.3c.7-.8 1.1-2 1-3.1-1 .1-2.1.6-2.8 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.1-.6 2.8-1.4z"/>
+              </svg>
+              <span>
+                <small data-i18n="storeSmallIos">Disponible sur</small>
+                <strong>App Store</strong>
+              </span>
+            </button>
+
+            <button type="button" class="btn btn-glass store-btn open-download magnetic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.6 2.4c-.3.3-.5.8-.5 1.5v16.2c0 .7.2 1.2.5 1.5l.1.1 9.1-9.1v-.2L3.7 2.3l-.1.1zm12.2 12.2-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0zm-3.1-3.1L3.7 21.6c.3.3.9.4 1.6 0l10.5-6-3.1-4.1zm0-3.2 3.1-4.1-10.5-6c-.7-.4-1.3-.3-1.6 0l9 10.1z"/>
+              </svg>
+              <span>
+                <small data-i18n="storeSmallAndroid">Télécharger sur</small>
+                <strong>Google Play</strong>
+              </span>
+            </button>
+          </div>
+
+          <div class="trust-strip">
+            <span class="trust-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><path d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4z"/></svg>
+              <span data-i18n="trust1">Conducteurs vérifiés</span>
+            </span>
+            <span class="trust-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+              <span data-i18n="trust2">Trajet partagé en direct</span>
+            </span>
+            <span class="trust-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span data-i18n="trust3">Bouton SOS</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Téléphone flottant avec offres en direct -->
+        <div class="hero-phone-wrap">
+          <div class="hero-phone" id="heroPhone" aria-label="Aperçu interactif de l'application">
+            <div class="phone-screen">
+              <div class="phone-map">
+                <svg viewBox="0 0 340 180" width="100%" height="100%" aria-hidden="true">
+                  <rect width="340" height="180" fill="#141914"/>
+                  <g stroke="#222B22" stroke-width="11" fill="none">
+                    <path d="M-10 52H350M-10 132H350M76 -10V190M195 -10V190M278 -10V190"/>
+                    <path d="M0 175L340 10" stroke-width="7"/>
+                  </g>
+                  <path class="phone-route-dash" d="M76 146 C86 92, 134 62, 195 62 S 275 44, 278 28" stroke="#C1F11D" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <circle cx="76" cy="146" r="8" fill="#C1F11D" stroke="#0E0E0E" stroke-width="3"/>
+                  <circle cx="278" cy="28" r="8" fill="#FFFFFF" stroke="#0E0E0E" stroke-width="3"/>
+                </svg>
+                <span class="map-badge"><i class="live-dot"></i> <span data-i18n="heroRouteBadge">Agdal → Gare Rabat-Ville</span></span>
+              </div>
+              <div class="phone-body">
+                <div class="phone-fare-bar">
+                  <span data-i18n="heroYourOffer">Ta proposition</span>
+                  <strong>24 DH</strong>
+                </div>
+                <div class="hero-offer-feed" id="heroOfferFeed" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. UN TRAJET, TROIS ANGOISSES. UNE RÉPONSE.
+         ========================================================================= -->
+    <section class="section" id="angoisses">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="fearsEyebrow">Comprendre ton quotidien</span>
+        <h2 class="section-title reveal" data-i18n="fearsTitle">Un trajet, trois angoisses. Une réponse.</h2>
+        <p class="section-sub reveal" data-i18n="fearsSub">
+          Que tu sortes de la fac à 21h ou que tu rejoignes la gare tôt le matin, chaque doute a sa réponse concrète dans l'app. Survole ou touche une carte.
+        </p>
+
+        <div class="fears-grid">
+          <!-- Carte 1 -->
+          <article class="flip-card reveal" tabindex="0" role="button" aria-label="Monter avec un inconnu — voir la solution">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div>
+                  <span class="flip-tag" data-i18n="fearTag">Angoisse 01</span>
+                  <h3 data-i18n="fear1Title">Monter avec un inconnu</h3>
+                  <p data-i18n="fear1Desc">« Est-ce que c'est vraiment la bonne voiture ? Est-ce que ce conducteur est fiable ? »</p>
+                </div>
+                <span class="flip-hint" data-i18n="flipHint">Voir notre réponse →</span>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <span class="flip-tag" data-i18n="ansTag">Réponse inDrive</span>
+                  <h3 data-i18n="ans1Title">Identité, plaque et note affichées</h3>
+                  <p data-i18n="ans1Desc">Tu vois la photo vérifiée, le modèle exact, la plaque marocaine et les avis réels avant même d'accepter.</p>
+                </div>
+                <span class="flip-hint">✓ 100 % vérifié</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte 2 -->
+          <article class="flip-card reveal" tabindex="0" role="button" aria-label="Rentrer tard le soir — voir la solution">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div>
+                  <span class="flip-tag" data-i18n="fearTag2">Angoisse 02</span>
+                  <h3 data-i18n="fear2Title">Rentrer tard le soir</h3>
+                  <p data-i18n="fear2Desc">« Après un café, le tramway est arrêté et ma famille s'inquiète tant que je ne suis pas à la dar. »</p>
+                </div>
+                <span class="flip-hint" data-i18n="flipHint">Voir notre réponse →</span>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <span class="flip-tag" data-i18n="ansTag">Réponse inDrive</span>
+                  <h3 data-i18n="ans2Title">Suivi GPS en direct & SOS 2s</h3>
+                  <p data-i18n="ans2Desc">Partage ta position en un tap sur WhatsApp et profite d'un check-in automatique sur les trajets nocturnes.</p>
+                </div>
+                <span class="flip-hint">✓ Sérénité nocturne</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Carte 3 -->
+          <article class="flip-card reveal" tabindex="0" role="button" aria-label="Subir un prix imprévisible — voir la solution">
+            <div class="flip-inner">
+              <div class="flip-front">
+                <div>
+                  <span class="flip-tag" data-i18n="fearTag3">Angoisse 03</span>
+                  <h3 data-i18n="fear3Title">Subir un prix imprévisible</h3>
+                  <p data-i18n="fear3Desc">« Pourquoi le tarif double dès qu'il pleut ou à l'heure de pointe ? Mon budget étudiant ne suit pas. »</p>
+                </div>
+                <span class="flip-hint" data-i18n="flipHint">Voir notre réponse →</span>
+              </div>
+              <div class="flip-back">
+                <div>
+                  <span class="flip-tag" data-i18n="ansTag">Réponse inDrive</span>
+                  <h3 data-i18n="ans3Title">Tu proposes le juste tarif</h3>
+                  <p data-i18n="ans3Desc">Pas d'algorithme opaque : tu fixes le prix qui te convient, les conducteurs acceptent ou négocient en direct.</p>
+                </div>
+                <span class="flip-hint">✓ Zéro surprise</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. CENTRE DE SÉCURITÉ INTERACTIF
+         ========================================================================= -->
+    <section class="section" id="securite">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="safetyEyebrow">Centre de sécurité</span>
+        <h2 class="section-title reveal" data-i18n="safetyTitle">Cinq boucliers actifs à chaque course.</h2>
+        <p class="section-sub reveal" data-i18n="safetySub">
+          Clique sur chaque outil pour tester son fonctionnement directement dans ton navigateur.
+        </p>
+
+        <div class="safety-layout">
+          <div class="safety-tabs" id="safetyTabs" role="tablist" aria-label="Outils de sécurité">
+            <button type="button" class="safety-tab" role="tab" aria-selected="true" data-safety="verify">
+              <span class="safety-tab-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+              </span>
+              <div>
+                <b data-i18n="sTab1Title">Identité conducteur vérifiée</b>
+                <span data-i18n="sTab1Sub">Documents, véhicule et plaque contrôlés</span>
+              </div>
+            </button>
+
+            <button type="button" class="safety-tab" role="tab" aria-selected="false" data-safety="share">
+              <span class="safety-tab-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+              </span>
+              <div>
+                <b data-i18n="sTab2Title">Partage de trajet en direct</b>
+                <span data-i18n="sTab2Sub">Lien GPS temps réel envoyé à tes proches</span>
+              </div>
+            </button>
+
+            <button type="button" class="safety-tab" role="tab" aria-selected="false" data-safety="sos">
+              <span class="safety-tab-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <div>
+                <b data-i18n="sTab3Title">Bouton SOS (maintien 2 s)</b>
+                <span data-i18n="sTab3Sub">Alerte immédiate sans déclenchement accidentel</span>
+              </div>
+            </button>
+
+            <button type="button" class="safety-tab" role="tab" aria-selected="false" data-safety="night">
+              <span class="safety-tab-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </span>
+              <div>
+                <b data-i18n="sTab4Title">Check-in trajet de nuit</b>
+                <span data-i18n="sTab4Sub">Vérification proactive après 22h</span>
+              </div>
+            </button>
+
+            <button type="button" class="safety-tab" role="tab" aria-selected="false" data-safety="contacts">
+              <span class="safety-tab-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <div>
+                <b data-i18n="sTab5Title">Contacts de confiance</b>
+                <span data-i18n="sTab5Sub">Famille et amis alertés automatiquement</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="glass-card safety-stage" id="safetyStage" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. SIMULATEUR INTERACTIF : "VOUS PROPOSEZ LE PRIX"
+         ========================================================================= -->
+    <section class="section" id="simulateur">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="simEyebrow">Fonctionnalité signature</span>
+        <h2 class="section-title reveal" data-i18n="simTitle">Vous proposez le prix.</h2>
+        <p class="section-sub reveal" data-i18n="simSub">
+          Choisis un trajet au Maroc, fais glisser ton budget et observe les conducteurs répondre ou contre-proposer en temps réel.
+        </p>
+
+        <div class="sim-grid">
+          <div class="glass-card sim-panel reveal">
+            <label class="field-label" for="routeSelect">
+              <span data-i18n="simRouteLabel">Trajet populaire</span>
+              <span id="routeKm" style="color:var(--lime)">6,4 km</span>
+            </label>
+            <select id="routeSelect" class="sim-select">
+              <option value="0">Casablanca : Maârif → Casa-Port (6,4 km)</option>
+              <option value="1">Rabat : Agdal → Gare Rabat-Ville (4,8 km)</option>
+              <option value="2">Marrakech : Guéliz → Jemaa el-Fna (3,9 km)</option>
+              <option value="3">Tanger : Malabata → Gare Tanger-Ville (5,2 km)</option>
+              <option value="4">Fès : Ville Nouvelle → Bab Boujloud (4,5 km)</option>
+            </select>
+
+            <div class="field-label">
+              <span data-i18n="simPayLabel">Moyen de paiement</span>
+            </div>
+            <div class="pay-pills" id="payToggle" role="group" aria-label="Moyen de paiement">
+              <button type="button" class="pay-pill" data-pay="cash" aria-pressed="true" data-i18n="payCash">💵 Espèces</button>
+              <button type="button" class="pay-pill" data-pay="card" aria-pressed="false" data-i18n="payCard">💳 Carte bancaire</button>
+            </div>
+
+            <div class="price-hero-box">
+              <div style="font-size:0.84rem;color:var(--muted);margin-bottom:6px">
+                <span data-i18n="simSuggested">Tarif conseillé :</span> <strong id="suggestedDisplay" style="color:var(--white)">30 DH</strong>
+              </div>
+              <div class="price-big"><span id="priceDisplay">30</span><small>DH</small></div>
+              <input type="range" id="priceSlider" min="15" max="55" value="30" aria-label="Propose ton tarif en dirhams" />
+              <div class="chance-row">
+                <span data-i18n="simChance">Chance d'acceptation</span>
+                <div class="chance-track"><div class="chance-fill" id="chanceBar"></div></div>
+                <strong id="chanceText">78 %</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card sim-panel reveal" aria-live="polite">
+            <div class="field-label">
+              <span data-i18n="simOffersHeader">Offres des conducteurs à proximité</span>
+              <span class="live-dot" aria-hidden="true"></span>
+            </div>
+            <div class="offers-list" id="driverOffers"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. APP TOUR (CARROUSEL 5 ÉCRANS)
+         ========================================================================= -->
+    <section class="section" id="apercu">
+      <div class="wrap">
+        <div class="tour-header">
+          <div>
+            <span class="eyebrow" data-i18n="tourEyebrow">Visite guidée</span>
+            <h2 class="section-title reveal" data-i18n="tourTitle">Pensée pour aller droit à l'essentiel.</h2>
+          </div>
+          <div class="tour-controls">
+            <button type="button" class="circle-btn" id="tourPrev" aria-label="Écran précédent">←</button>
+            <button type="button" class="circle-btn" id="tourNext" aria-label="Écran suivant">→</button>
+          </div>
+        </div>
+
+        <div class="tour-viewport">
+          <div class="tour-track" id="tourTrack">
+            <!-- Écran 1 : Onboarding -->
+            <article class="glass-card tour-slide active">
+              <div class="mock-frame">
+                <svg viewBox="0 0 220 340" aria-hidden="true">
+                  <rect width="220" height="340" rx="20" fill="#141414"/>
+                  <circle cx="110" cy="96" r="44" fill="#C1F11D" fill-opacity="0.14"/>
+                  <path d="M90 112V92a20 20 0 0 1 40 0v20" fill="none" stroke="#C1F11D" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="110" cy="98" r="6" fill="#C1F11D"/>
+                  <rect x="34" y="168" width="152" height="14" rx="7" fill="#FFFFFF"/>
+                  <rect x="52" y="192" width="116" height="10" rx="5" fill="#666666"/>
+                  <rect x="30" y="256" width="160" height="42" rx="21" fill="#C1F11D"/>
+                  <text x="110" y="282" text-anchor="middle" fill="#0E0E0E" font-size="12" font-weight="800" font-family="sans-serif">C'est parti</text>
+                </svg>
+              </div>
+              <h3 data-i18n="scr1Title">1. Charte Confiance</h3>
+              <p data-i18n="scr1Desc">Inscription rapide par SMS et configuration de tes contacts de confiance dès la première minute.</p>
+            </article>
+
+            <!-- Écran 2 : Accueil -->
+            <article class="glass-card tour-slide">
+              <div class="mock-frame">
+                <svg viewBox="0 0 220 340" aria-hidden="true">
+                  <rect width="220" height="340" rx="20" fill="#141914"/>
+                  <path d="M0 90H220M0 175H220M65 0V220M155 0V220" stroke="#222C22" stroke-width="10"/>
+                  <circle cx="110" cy="115" r="10" fill="#C1F11D"/>
+                  <rect x="14" y="195" width="192" height="130" rx="18" fill="#1B1B1B"/>
+                  <rect x="28" y="212" width="164" height="34" rx="12" fill="#2A2A2A"/>
+                  <text x="42" y="233" fill="#FFFFFF" font-size="11" font-weight="700" font-family="sans-serif">🎓 Faculté / Campus</text>
+                  <rect x="28" y="256" width="164" height="34" rx="12" fill="#2A2A2A"/>
+                  <text x="42" y="277" fill="#C1F11D" font-size="11" font-weight="700" font-family="sans-serif">🚆 Gare ONCF</text>
+                </svg>
+              </div>
+              <h3 data-i18n="scr2Title">2. Accueil & Favoris</h3>
+              <p data-i18n="scr2Desc">Fac, gare, tramway ou maison : lance un trajet en un geste grâce aux raccourcis intelligents.</p>
+            </article>
+
+            <!-- Écran 3 : Négociation -->
+            <article class="glass-card tour-slide">
+              <div class="mock-frame">
+                <svg viewBox="0 0 220 340" aria-hidden="true">
+                  <rect width="220" height="340" rx="20" fill="#141414"/>
+                  <rect x="20" y="34" width="180" height="92" rx="18" fill="#1E2510" stroke="#C1F11D" stroke-width="1.5"/>
+                  <text x="110" y="76" text-anchor="middle" fill="#C1F11D" font-size="30" font-weight="800" font-family="sans-serif">25 DH</text>
+                  <text x="110" y="102" text-anchor="middle" fill="#B8B8B8" font-size="10" font-family="sans-serif">Tarif proposé · Espèces</text>
+                  <rect x="20" y="146" width="180" height="54" rx="14" fill="#242424"/>
+                  <text x="34" y="170" fill="#FFFFFF" font-size="11" font-weight="700" font-family="sans-serif">Yassine · ★ 4,92</text>
+                  <text x="186" y="177" text-anchor="end" fill="#C1F11D" font-size="13" font-weight="800" font-family="sans-serif">25 DH</text>
+                  <rect x="20" y="212" width="180" height="54" rx="14" fill="#242424"/>
+                  <text x="34" y="236" fill="#FFFFFF" font-size="11" font-weight="700" font-family="sans-serif">Salma · ★ 4,96</text>
+                  <text x="186" y="243" text-anchor="end" fill="#FFFFFF" font-size="13" font-weight="800" font-family="sans-serif">27 DH</text>
+                </svg>
+              </div>
+              <h3 data-i18n="scr3Title">3. Offres en direct</h3>
+              <p data-i18n="scr3Desc">Compare simultanément le prix, la note et le temps d'approche de chaque conducteur.</p>
+            </article>
+
+            <!-- Écran 4 : Profil Conducteur -->
+            <article class="glass-card tour-slide">
+              <div class="mock-frame">
+                <svg viewBox="0 0 220 340" aria-hidden="true">
+                  <rect width="220" height="340" rx="20" fill="#141414"/>
+                  <circle cx="110" cy="76" r="32" fill="#C1F11D"/>
+                  <text x="110" y="84" text-anchor="middle" fill="#0E0E0E" font-size="22" font-weight="800" font-family="sans-serif">Y</text>
+                  <text x="110" y="130" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800" font-family="sans-serif">Yassine B.</text>
+                  <rect x="46" y="142" width="128" height="22" rx="11" fill="#1E2A0E"/>
+                  <text x="110" y="157" text-anchor="middle" fill="#C1F11D" font-size="10" font-weight="700" font-family="sans-serif">✓ Identité vérifiée</text>
+                  <rect x="44" y="182" width="132" height="32" rx="8" fill="#FFFFFF"/>
+                  <text x="110" y="203" text-anchor="middle" fill="#0E0E0E" font-size="13" font-weight="800" font-family="monospace">48213-A-6</text>
+                  <text x="110" y="238" text-anchor="middle" fill="#B8B8B8" font-size="11" font-family="sans-serif">Dacia Logan Blanche</text>
+                </svg>
+              </div>
+              <h3 data-i18n="scr4Title">4. Profil & Plaque</h3>
+              <p data-i18n="scr4Desc">Vérifie le visage, la voiture et le numéro de plaque marocaine avant d'ouvrir la portière.</p>
+            </article>
+
+            <!-- Écran 5 : Bouclier Sécurité -->
+            <article class="glass-card tour-slide">
+              <div class="mock-frame">
+                <svg viewBox="0 0 220 340" aria-hidden="true">
+                  <rect width="220" height="340" rx="20" fill="#141414"/>
+                  <rect x="22" y="36" width="176" height="58" rx="16" fill="#1F2910" stroke="#C1F11D"/>
+                  <text x="110" y="62" text-anchor="middle" fill="#C1F11D" font-size="11" font-weight="800" font-family="sans-serif">● Partage GPS actif</text>
+                  <text x="110" y="80" text-anchor="middle" fill="#FFFFFF" font-size="10" font-family="sans-serif">Maman suit ton trajet</text>
+                  <rect x="22" y="114" width="176" height="52" rx="16" fill="#242424"/>
+                  <text x="110" y="144" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="sans-serif">🌙 Check-in nuit : OK</text>
+                  <rect x="22" y="246" width="176" height="52" rx="18" fill="#FF5D4D"/>
+                  <text x="110" y="277" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="sans-serif">SOS · Urgence 24/7</text>
+                </svg>
+              </div>
+              <h3 data-i18n="scr5Title">5. Bouclier en course</h3>
+              <p data-i18n="scr5Desc">Tous tes outils de sécurité restent accessibles en permanence pendant tout le déplacement.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="tour-dots" id="tourDots" aria-label="Pagination du carrousel"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. SECTION VIDÉO CINÉMATIQUE (<video src="promo.mp4">)
+         ========================================================================= -->
+    <section class="section" id="video">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="vidEyebrow">Film de campagne</span>
+        <h2 class="section-title reveal" data-i18n="vidTitle">40 secondes pour changer ta façon de bouger.</h2>
+        <p class="section-sub reveal" data-i18n="vidSub">
+          De la sortie de la fac jusqu'à la porte de chez toi : découvre l'expérience pensée pour les jeunes au Maroc.
+        </p>
+
+        <div class="cinema-box reveal">
+          <div class="cinema-stage">
+            <video id="promoVideo" src="promo.mp4" playsinline preload="metadata" poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'%3E%3Crect width='1280' height='720' fill='%230E0E0E'/%3E%3Ccircle cx='640' cy='360' r='260' fill='%23C1F11D' fill-opacity='0.08'/%3E%3C/svg%3E"></video>
+
+            <!-- Storyboard animé de secours si promo.mp4 n'est pas encore présent -->
+            <div class="storyboard-live" id="videoFallback" aria-live="polite">
+              <span class="stage-badge" data-i18n="sbBadge">Aperçu campagne · Casablanca 22h30</span>
+              <p class="sb-caption" id="sbText">01. Sara sort de la bibliothèque et propose son tarif : 22 DH.</p>
+            </div>
+
+            <div class="cinema-overlay" id="videoOverlay">
+              <button type="button" class="big-play" id="bigPlayBtn" aria-label="Lire la vidéo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </button>
+              <strong style="font-family:var(--font-display);font-size:1.25rem" data-i18n="vidOverlayTitle">Regarder le film « Roule en confiance »</strong>
+              <span style="color:var(--muted);font-size:0.88rem;margin-top:4px" data-i18n="vidOverlaySub">0:40 · Français & العربية</span>
+            </div>
+          </div>
+
+          <div class="cinema-bar">
+            <button type="button" class="btn btn-lime" style="padding:8px 16px;font-size:0.84rem" id="barPlayBtn" data-i18n="vidPlay">Lire</button>
+            <div class="cinema-progress" id="videoProgress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <i id="videoBarFill"></i>
+            </div>
+            <span id="videoTime" style="font-size:0.82rem;color:var(--muted);font-variant-numeric:tabular-nums">00:00 / 00:40</span>
+            <button type="button" class="lang-toggle" style="padding:6px 12px;font-size:0.8rem" id="muteBtn" data-i18n="vidMute">Son</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. COMMENT ÇA MARCHE (3 ÉTAPES)
+         ========================================================================= -->
+    <section class="section" id="comment">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="howEyebrow">Simple & transparent</span>
+        <h2 class="section-title reveal" data-i18n="howTitle">Comment ça marche en 3 étapes.</h2>
+
+        <div class="steps-grid">
+          <article class="glass-card step-card reveal">
+            <div class="step-num">01</div>
+            <h3 data-i18n="step1Title">Propose ton prix</h3>
+            <p data-i18n="step1Desc">Indique ton point de départ, ta destination et le montant que tu souhaites payer en espèces ou par carte.</p>
+          </article>
+
+          <article class="glass-card step-card reveal">
+            <div class="step-num">02</div>
+            <h3 data-i18n="step2Title">Choisis ton conducteur</h3>
+            <p data-i18n="step2Desc">Compare les offres reçues en quelques secondes selon la note, le modèle de voiture et le temps d'arrivée.</p>
+          </article>
+
+          <article class="glass-card step-card reveal">
+            <div class="step-num">03</div>
+            <h3 data-i18n="step3Title">Roule en toute sérénité</h3>
+            <p data-i18n="step3Desc">Vérifie la plaque avant de monter, partage ton trajet en direct avec tes proches et profite du voyage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         9. VOICES : TÉMOIGNAGES & COMPTEURS ANIMÉS
+         ========================================================================= -->
+    <section class="section" id="avis">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="voicesEyebrow">La parole aux jeunes</span>
+        <h2 class="section-title reveal" data-i18n="voicesTitle">Ils bougent déjà avec leurs repères.</h2>
+
+        <div class="metrics-strip reveal">
+          <div class="metric-box">
+            <strong><span class="counter" data-target="4.9" data-decimals="1">0</span>/5</strong>
+            <span data-i18n="metric1">Satisfaction sécurité ressentie</span>
+          </div>
+          <div class="metric-box">
+            <strong>&lt; <span class="counter" data-target="35" data-decimals="0">0</span> s</strong>
+            <span data-i18n="metric2">Pour recevoir les premières offres</span>
+          </div>
+          <div class="metric-box">
+            <strong><span class="counter" data-target="100" data-decimals="0">0</span> %</strong>
+            <span data-i18n="metric3">Profils conducteurs vérifiés</span>
+          </div>
+        </div>
+
+        <div class="voices-grid">
+          <article class="glass-card voice-card reveal">
+            <p class="voice-quote" data-i18n="v1Quote">« Quand je finis tard à la fac à Casablanca, je partage direct le lien à ma mère sur WhatsApp. Elle voit la plaque et le trajet en live, tout le monde est rassuré. »</p>
+            <div class="voice-author">
+              <span class="offer-av">S</span>
+              <div>
+                <b>Sara, 21 ans</b>
+                <small data-i18n="v1Role">Étudiante en gestion · Casablanca</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card voice-card reveal">
+            <p class="voice-quote" data-i18n="v2Quote">« Le matin pour attraper mon train à Rabat-Agdal, je ne regarde pas seulement le prix : je choisis le conducteur à 2 minutes avec la meilleure note. »</p>
+            <div class="voice-author">
+              <span class="offer-av">Y</span>
+              <div>
+                <b>Youssef, 26 ans</b>
+                <small data-i18n="v2Role">Analyste junior · Rabat</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card voice-card reveal">
+            <p class="voice-quote" data-i18n="v3Quote">« Avec mon budget étudiant, pouvoir proposer 18 ou 20 DH sans me faire surprendre à l'arrivée, ça change tout. C'est clair avant même de monter. »</p>
+            <div class="voice-author">
+              <span class="offer-av">I</span>
+              <div>
+                <b>Imane, 22 ans</b>
+                <small data-i18n="v3Role">Étudiante en design · Marrakech</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card voice-card reveal">
+            <p class="voice-quote" data-i18n="v4Quote">« Le check-in de nuit et le badge d'identité vérifiée donnent une vraie sensation de sérieux. On sent que l'app a été pensée pour nous. »</p>
+            <div class="voice-author">
+              <span class="offer-av">M</span>
+              <div>
+                <b>Mehdi, 28 ans</b>
+                <small data-i18n="v4Role">Ingénieur logiciel · Tanger</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         10. FAQ ACCORDION (6 QUESTIONS)
+         ========================================================================= -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="faqEyebrow">Questions fréquentes</span>
+        <h2 class="section-title reveal" data-i18n="faqTitle">Tout ce que tu veux savoir avant de monter.</h2>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="q1">Comment les conducteurs sont-ils vérifiés avant leur première course ?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="a1">Chaque conducteur doit soumettre sa pièce d'identité, son permis de conduire, sa carte grise et son attestation d'assurance valide. Une vérification photo régulière garantit que c'est bien la même personne au volant.</p></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="q2">Comment fonctionne exactement la négociation du prix ?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="a2">L'application affiche un tarif conseillé selon la distance. Tu proposes ton propre montant ; les conducteurs proches peuvent l'accepter tel quel ou faire une contre-proposition. Le prix validé avant le départ est définitif.</p></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="q3">Puis-je payer en espèces ou par carte bancaire ?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="a3">Oui, tu choisis ton mode de règlement (espèces ou carte bancaire marocaine/internationale) avant même d'envoyer ta demande afin que seuls les conducteurs compatibles te répondent.</p></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="q4">Que faire si la plaque ou la voiture ne correspond pas à l'écran ?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="a4">Ne monte jamais dans un véhicule dont la plaque, le modèle ou la couleur diffère de l'application. Annule la course gratuitement en un tap et signale l'anomalie à notre équipe sécurité 24/7.</p></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="q5">Dans quelles villes marocaines ce service est-il pensé ?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="a5">Cette expérience est conçue pour les grands pôles universitaires et urbains du Maroc : Casablanca, Rabat-Salé, Marrakech, Tanger, Fès et Agadir, ainsi que les liaisons ville à ville.</p></div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="q6">Comment contacter l'assistance en cas d'oubli d'objet ou d'urgence ?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a"><p data-i18n="a6">Le bouton SOS te met en relation immédiate avec les secours et tes contacts de confiance pendant la course. Après le trajet, le support intégré reste accessible 24h/24 pour retrouver un objet ou signaler un souci.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         11. FINAL CTA
+         ========================================================================= -->
+    <section class="section">
+      <div class="wrap">
+        <div class="final-cta reveal">
+          <span class="eyebrow" data-i18n="finalEyebrow">Prêt à prendre la route ?</span>
+          <h2 data-i18n="finalTitle">Ton trajet. Ton prix. Ta tranquillité.</h2>
+          <p data-i18n="finalSub">Rejoins la nouvelle génération de mobilité urbaine au Maroc. Télécharge l'application et garde le contrôle sur chaque déplacement.</p>
+          <div class="store-buttons">
+            <button type="button" class="btn btn-lime store-btn open-download magnetic">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.5 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-2-1.5-.1-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1.9-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2-.1 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.7-1-2.7-3.8zM14.1 5.3c.7-.8 1.1-2 1-3.1-1 .1-2.1.6-2.8 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.1-.6 2.8-1.4z"/>
+              </svg>
+              <span>
+                <small data-i18n="storeSmallIos">Disponible sur</small>
+                <strong>App Store</strong>
+              </span>
+            </button>
+            <button type="button" class="btn btn-glass store-btn open-download magnetic">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.6 2.4c-.3.3-.5.8-.5 1.5v16.2c0 .7.2 1.2.5 1.5l.1.1 9.1-9.1v-.2L3.7 2.3l-.1.1zm12.2 12.2-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0zm-3.1-3.1L3.7 21.6c.3.3.9.4 1.6 0l10.5-6-3.1-4.1zm0-3.2 3.1-4.1-10.5-6c-.7-.4-1.3-.3-1.6 0l9 10.1z"/>
+              </svg>
+              <span>
+                <small data-i18n="storeSmallAndroid">Télécharger sur</small>
+                <strong>Google Play</strong>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       12. FOOTER
+       ========================================================================= -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="#top" class="brand" aria-label="inDrive Maroc">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M5 18V11a7 7 0 0 1 14 0v7" stroke="#0E0E0E" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="12" cy="13" r="2.5" fill="#0E0E0E"/>
+            </svg>
+          </span>
+          <span>in<b>Drive</b></span>
+        </a>
+
+        <ul class="footer-links">
+          <li><a href="#angoisses" data-i18n="navWhy">Pourquoi nous</a></li>
+          <li><a href="#securite" data-i18n="navSafety">Sécurité</a></li>
+          <li><a href="#simulateur" data-i18n="navPrice">Ton prix</a></li>
+          <li><a href="#apercu" data-i18n="navTour">L'app</a></li>
+          <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+        </ul>
+
+        <div style="display:flex;align-items:center;gap:12px">
+          <button type="button" class="lang-toggle" id="footerLangToggle">العربية</button>
+          <div class="socials" aria-label="Réseaux sociaux">
+            <a href="#top" aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </a>
+            <a href="#top" aria-label="TikTok">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+            <a href="#top" aria-label="X">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4L4 20"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 inDrive Maroc Concept</span>
+        <span data-i18n="footerDisclaimer">Concept de refonte indépendant, non affilié à inDrive</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODALE DE TÉLÉCHARGEMENT (CODE CORRIGÉ & AMÉLIORÉ)
+       ========================================================================= -->
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close-x" id="modalCloseX" aria-label="Fermer la fenêtre">✕</button>
+      <span class="eyebrow" data-i18n="modEyebrow">Application mobile</span>
+      <h3 id="modalTitle" style="font-size:1.55rem;margin-bottom:8px" data-i18n="modTitle">Scanne pour embarquer.</h3>
+      <p style="color:var(--muted);font-size:0.92rem" data-i18n="modDesc">
+        Pointe l'appareil photo de ton téléphone sur ce QR code pour accéder à la version mobile (iOS & Android).
+      </p>
+
+      <div class="qr-card">
+        <svg class="qr-svg" viewBox="0 0 100 100" aria-label="QR Code de téléchargement">
+          <rect width="100" height="100" fill="#FFFFFF"/>
+          <g fill="#0E0E0E">
+            <path d="M10 10h26v26H10zm5 5v16h16V15zm5 5h6v6h-6z"/>
+            <path d="M64 10h26v26H64zm5 5v16h16V15zm5 5h6v6h-6z"/>
+            <path d="M10 64h26v26H10zm5 5v16h16V69zm5 5h6v6h-6z"/>
+            <rect x="44" y="12" width="6" height="6"/><rect x="52" y="20" width="6" height="12"/>
+            <rect x="42" y="42" width="16" height="16" rx="3" fill="#8DB314"/>
+            <rect x="14" y="46" width="14" height="6"/><rect x="68" y="46" width="18" height="6"/>
+            <rect x="44" y="66" width="8" height="8"/><rect x="64" y="64" width="10" height="10"/>
+            <rect x="80" y="76" width="10" height="14"/><rect x="52" y="82" width="16" height="8"/>
+          </g>
+        </svg>
+        <div>
+          <strong style="display:block;font-size:0.98rem;margin-bottom:4px" data-i18n="modQrTitle">inDrive Maroc · v2.6</strong>
+          <span style="display:block;font-size:0.82rem;color:var(--muted)" data-i18n="modQrSub">iOS 15+ & Android 10+ · Gratuit</span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="#simulateur" class="btn btn-lime" style="flex:1" id="modalGoSim" data-i18n="modSimBtn">Tester le simulateur</a>
+        <button type="button" class="btn btn-glass" id="modalCloseBtn" data-i18n="modCloseBtn">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =======================================================================
+         1. DICTIONNAIRE BILINGUE FR / AR (RTL COMPLET)
+         ======================================================================= */
+      const I18N = {
+        fr: {
+          navTag: 'Maroc',
+          navWhy: 'Pourquoi nous',
+          navSafety: 'Sécurité',
+          navPrice: 'Ton prix',
+          navTour: "L'app",
+          navFaq: 'FAQ',
+          navCta: "Télécharger l'app",
+          heroEyebrow: 'Casablanca · Rabat · Marrakech · Tanger · Fès',
+          heroTitle: 'Roule en <span class="accent">confiance.</span>',
+          heroSub: "Tu proposes ton tarif avant de monter, tu choisis un conducteur vérifié et tes proches suivent ton trajet en direct. Fini le stress du retour de la fac ou d'une soirée.",
+          storeSmallIos: 'Disponible sur',
+          storeSmallAndroid: 'Télécharger sur',
+          trust1: 'Conducteurs vérifiés',
+          trust2: 'Trajet partagé en direct',
+          trust3: 'Bouton SOS',
+          heroRouteBadge: 'Agdal → Gare Rabat-Ville',
+          heroYourOffer: 'Ta proposition',
+          fearsEyebrow: 'Comprendre ton quotidien',
+          fearsTitle: 'Un trajet, trois angoisses. Une réponse.',
+          fearsSub: "Que tu sortes de la fac à 21h ou que tu rejoignes la gare tôt le matin, chaque doute a sa réponse concrète dans l'app. Survole ou touche une carte.",
+          fearTag: 'Angoisse 01',
+          fearTag2: 'Angoisse 02',
+          fearTag3: 'Angoisse 03',
+          ansTag: 'Réponse inDrive',
+          flipHint: 'Voir notre réponse →',
+          fear1Title: 'Monter avec un inconnu',
+          fear1Desc: "« Est-ce que c'est vraiment la bonne voiture ? Est-ce que ce conducteur est fiable ? »",
+          ans1Title: 'Identité, plaque et note affichées',
+          ans1Desc: "Tu vois la photo vérifiée, le modèle exact, la plaque marocaine et les avis réels avant même d'accepter.",
+          fear2Title: 'Rentrer tard le soir',
+          fear2Desc: "« Après un café, le tramway est arrêté et ma famille s'inquiète tant que je ne suis pas à la dar. »",
+          ans2Title: 'Suivi GPS en direct & SOS 2s',
+          ans2Desc: "Partage ta position en un tap sur WhatsApp et profite d'un check-in automatique sur les trajets nocturnes.",
+          fear3Title: 'Subir un prix imprévisible',
+          fear3Desc: "« Pourquoi le tarif double dès qu'il pleut ou à l'heure de pointe ? Mon budget étudiant ne suit pas. »",
+          ans3Title: 'Tu proposes le juste tarif',
+          ans3Desc: "Pas d'algorithme opaque : tu fixes le prix qui te convient, les conducteurs acceptent ou négocient en direct.",
+          safetyEyebrow: 'Centre de sécurité',
+          safetyTitle: 'Cinq boucliers actifs à chaque course.',
+          safetySub: 'Clique sur chaque outil pour tester son fonctionnement directement dans ton navigateur.',
+          sTab1Title: 'Identité conducteur vérifiée',
+          sTab1Sub: 'Documents, véhicule et plaque contrôlés',
+          sTab2Title: 'Partage de trajet en direct',
+          sTab2Sub: 'Lien GPS temps réel envoyé à tes proches',
+          sTab3Title: 'Bouton SOS (maintien 2 s)',
+          sTab3Sub: 'Alerte immédiate sans déclenchement accidentel',
+          sTab4Title: 'Check-in trajet de nuit',
+          sTab4Sub: 'Vérification proactive après 22h',
+          sTab5Title: 'Contacts de confiance',
+          sTab5Sub: 'Famille et amis alertés automatiquement',
+          simEyebrow: 'Fonctionnalité signature',
+          simTitle: 'Vous proposez le prix.',
+          simSub: 'Choisis un trajet au Maroc, fais glisser ton budget et observe les conducteurs répondre ou contre-proposer en temps réel.',
+          simRouteLabel: 'Trajet populaire',
+          simPayLabel: 'Moyen de paiement',
+          payCash: '💵 Espèces',
+          payCard: '💳 Carte bancaire',
+          simSuggested: 'Tarif conseillé :',
+          simChance: "Chance d'acceptation",
+          simOffersHeader: 'Offres des conducteurs à proximité',
+          tourEyebrow: 'Visite guidée',
+          tourTitle: "Pensée pour aller droit à l'essentiel.",
+          scr1Title: '1. Charte Confiance',
+          scr1Desc: 'Inscription rapide par SMS et configuration de tes contacts de confiance dès la première minute.',
+          scr2Title: '2. Accueil & Favoris',
+          scr2Desc: 'Fac, gare, tramway ou maison : lance un trajet en un geste grâce aux raccourcis intelligents.',
+          scr3Title: '3. Offres en direct',
+          scr3Desc: "Compare simultanément le prix, la note et le temps d'approche de chaque conducteur.",
+          scr4Title: '4. Profil & Plaque',
+          scr4Desc: "Vérifie le visage, la voiture et le numéro de plaque marocaine avant d'ouvrir la portière.",
+          scr5Title: '5. Bouclier en course',
+          scr5Desc: 'Tous tes outils de sécurité restent accessibles en permanence pendant tout le déplacement.',
+          vidEyebrow: 'Film de campagne',
+          vidTitle: '40 secondes pour changer ta façon de bouger.',
+          vidSub: "De la sortie de la fac jusqu'à la porte de chez toi : découvre l'expérience pensée pour les jeunes au Maroc.",
+          sbBadge: 'Aperçu campagne · Casablanca 22h30',
+          vidOverlayTitle: 'Regarder le film « Roule en confiance »',
+          vidOverlaySub: '0:40 · Français & العربية',
+          vidPlay: 'Lire',
+          vidPause: 'Pause',
+          vidMute: 'Son',
+          howEyebrow: 'Simple & transparent',
+          howTitle: 'Comment ça marche en 3 étapes.',
+          step1Title: 'Propose ton prix',
+          step1Desc: 'Indique ton point de départ, ta destination et le montant que tu souhaites payer en espèces ou par carte.',
+          step2Title: 'Choisis ton conducteur',
+          step2Desc: "Compare les offres reçues en quelques secondes selon la note, le modèle de voiture et le temps d'arrivée.",
+          step3Title: 'Roule en toute sérénité',
+          step3Desc: 'Vérifie la plaque avant de monter, partage ton trajet en direct avec tes proches et profite du voyage.',
+          voicesEyebrow: 'La parole aux jeunes',
+          voicesTitle: 'Ils bougent déjà avec leurs repères.',
+          metric1: 'Satisfaction sécurité ressentie',
+          metric2: 'Pour recevoir les premières offres',
+          metric3: 'Profils conducteurs vérifiés',
+          v1Quote: "« Quand je finis tard à la fac à Casablanca, je partage direct le lien à ma mère sur WhatsApp. Elle voit la plaque et le trajet en live, tout le monde est rassuré. »",
+          v1Role: 'Étudiante en gestion · Casablanca',
+          v2Quote: "« Le matin pour attraper mon train à Rabat-Agdal, je ne regarde pas seulement le prix : je choisis le conducteur à 2 minutes avec la meilleure note. »",
+          v2Role: 'Analyste junior · Rabat',
+          v3Quote: "« Avec mon budget étudiant, pouvoir proposer 18 ou 20 DH sans me faire surprendre à l'arrivée, ça change tout. C'est clair avant même de monter. »",
+          v3Role: 'Étudiante en design · Marrakech',
+          v4Quote: "« Le check-in de nuit et le badge d'identité vérifiée donnent une vraie sensation de sérieux. On sent que l'app a été pensée pour nous. »",
+          v4Role: 'Ingénieur logiciel · Tanger',
+          faqEyebrow: 'Questions fréquentes',
+          faqTitle: 'Tout ce que tu veux savoir avant de monter.',
+          q1: 'Comment les conducteurs sont-ils vérifiés avant leur première course ?',
+          a1: "Chaque conducteur doit soumettre sa pièce d'identité, son permis de conduire, sa carte grise et son attestation d'assurance valide. Une vérification photo régulière garantit que c'est bien la même personne au volant.",
+          q2: 'Comment fonctionne exactement la négociation du prix ?',
+          a2: "L'application affiche un tarif conseillé selon la distance. Tu proposes ton propre montant ; les conducteurs proches peuvent l'accepter tel quel ou faire une contre-proposition. Le prix validé avant le départ est définitif.",
+          q3: 'Puis-je payer en espèces ou par carte bancaire ?',
+          a3: "Oui, tu choisis ton mode de règlement (espèces ou carte bancaire marocaine/internationale) avant même d'envoyer ta demande afin que seuls les conducteurs compatibles te répondent.",
+          q4: "Que faire si la plaque ou la voiture ne correspond pas à l'écran ?",
+          a4: "Ne monte jamais dans un véhicule dont la plaque, le modèle ou la couleur diffère de l'application. Annule la course gratuitement en un tap et signale l'anomalie à notre équipe sécurité 24/7.",
+          q5: 'Dans quelles villes marocaines ce service est-il pensé ?',
+          a5: "Cette expérience est conçue pour les grands pôles universitaires et urbains du Maroc : Casablanca, Rabat-Salé, Marrakech, Tanger, Fès et Agadir, ainsi que les liaisons ville à ville.",
+          q6: "Comment contacter l'assistance en cas d'oubli d'objet ou d'urgence ?",
+          a6: "Le bouton SOS te met en relation immédiate avec les secours et tes contacts de confiance pendant la course. Après le trajet, le support intégré reste accessible 24h/24 pour retrouver un objet ou signaler un souci.",
+          finalEyebrow: 'Prêt à prendre la route ?',
+          finalTitle: 'Ton trajet. Ton prix. Ta tranquillité.',
+          finalSub: "Rejoins la nouvelle génération de mobilité urbaine au Maroc. Télécharge l'application et garde le contrôle sur chaque déplacement.",
+          footerDisclaimer: 'Concept de refonte indépendant, non affilié à inDrive',
+          modEyebrow: 'Application mobile',
+          modTitle: 'Scanne pour embarquer.',
+          modDesc: "Pointe l'appareil photo de ton téléphone sur ce QR code pour accéder à la version mobile (iOS & Android).",
+          modQrTitle: 'inDrive Maroc · v2.6',
+          modQrSub: 'iOS 15+ & Android 10+ · Gratuit',
+          modSimBtn: 'Tester le simulateur',
+          modCloseBtn: 'Fermer'
+        },
+        ar: {
+          navTag: 'المغرب',
+          navWhy: 'لماذا نحن',
+          navSafety: 'الأمان',
+          navPrice: 'ثمنك',
+          navTour: 'التطبيق',
+          navFaq: 'الأسئلة',
+          navCta: 'حمّل التطبيق',
+          heroEyebrow: 'الدار البيضاء · الرباط · مراكش · طنجة · فاس',
+          heroTitle: 'تنقّل <span class="accent">بثقة.</span>',
+          heroSub: 'اقترح ثمنك قبل الركوب، اختر سائقاً موثّقاً وشارك مسار رحلتك مباشرة مع عائلتك. وداعاً لقلق العودة من الجامعة أو السهرة.',
+          storeSmallIos: 'متوفر على',
+          storeSmallAndroid: 'حمّله من',
+          trust1: 'سائقون موثّقون',
+          trust2: 'مشاركة المسار مباشرة',
+          trust3: 'زر الطوارئ SOS',
+          heroRouteBadge: 'أكدال ← محطة الرباط المدينة',
+          heroYourOffer: 'اقتراحك',
+          fearsEyebrow: 'نفهم يومياتك',
+          fearsTitle: 'رحلة واحدة، ثلاثة مخاوف. وإجابة واضحة.',
+          fearsSub: 'سواء خرجت من الكلية ليلاً أو توجهت إلى المحطة صباحاً، لكل تساؤل حل عملي داخل التطبيق. مرّر أو المس البطاقة.',
+          fearTag: 'تخوّف 01',
+          fearTag2: 'تخوّف 02',
+          fearTag3: 'تخوّف 03',
+          ansTag: 'حل inDrive',
+          flipHint: 'اكتشف الحل ←',
+          fear1Title: 'الركوب مع شخص غريب',
+          fear1Desc: '« هل هذه فعلاً السيارة الصحيحة؟ وهل السائق موثوق؟ »',
+          ans1Title: 'الهوية واللوحة والتقييم أمامك',
+          ans1Desc: 'ترى الصورة الموثّقة وطراز السيارة ورقم اللوحة المغربية وتقييمات الركاب قبل قبول العرض.',
+          fear2Title: 'العودة في وقت متأخر ليلاً',
+          fear2Desc: '« بعد السهرة يتوقف الترامواي وتقلق عائلتي حتى أصل إلى المنزل. »',
+          ans2Title: 'تتبع GPS مباشر وزر SOS',
+          ans2Desc: 'شارك موقعك بلمسة واحدة عبر واتساب واستفد من تنبيه الاطمئنان التلقائي في الرحلات الليلية.',
+          fear3Title: 'تقلّب الأسعار المفاجئ',
+          fear3Desc: '« لماذا يتضاعف الثمن وقت الذروة أو المطر؟ ميزانيتي كطالب محدودة. »',
+          ans3Title: 'أنت تقترح الثمن المناسب',
+          ans3Desc: 'بلا خوارزميات غامضة: حدّد المبلغ الذي يناسبك ويقبل السائقون أو يقترحون عرضاً مباشراً.',
+          safetyEyebrow: 'مركز الأمان',
+          safetyTitle: 'خمس أدوات حماية في كل رحلة.',
+          safetySub: 'اضغط على كل ميزة لتجربة طريقة عملها مباشرة هنا.',
+          sTab1Title: 'هوية سائق موثّقة',
+          sTab1Sub: 'مراقبة الوثائق والسيارة ورقم اللوحة',
+          sTab2Title: 'مشاركة المسار مباشرة',
+          sTab2Sub: 'رابط تتبع فوري يُرسل إلى أقربائك',
+          sTab3Title: 'زر SOS (ضغط مطوّل ثانيتين)',
+          sTab3Sub: 'تنبيه فوري دون تشغيل غير مقصود',
+          sTab4Title: 'تأكيد الأمان الليلي',
+          sTab4Sub: 'متابعة استباقية بعد العاشرة ليلاً',
+          sTab5Title: 'جهات اتصال موثوقة',
+          sTab5Sub: 'إشعار العائلة والأصدقاء تلقائياً',
+          simEyebrow: 'الميزة الأساسية',
+          simTitle: 'أنت تقترح الثمن.',
+          simSub: 'اختر مساراً في المغرب، حرّك شريط الميزانية وشاهد ردود وعروض السائقين في الوقت الفعلي.',
+          simRouteLabel: 'مسار شائع',
+          simPayLabel: 'طريقة الدفع',
+          payCash: '💵 نقداً',
+          payCard: '💳 بطاقة بنكية',
+          simSuggested: 'الثمن المقترح:',
+          simChance: 'احتمال القبول',
+          simOffersHeader: 'عروض السائقين القريبين',
+          tourEyebrow: 'جولة في التطبيق',
+          tourTitle: 'تصميم يركّز على الأهم.',
+          scr1Title: '1. ميثاق الثقة',
+          scr1Desc: 'تسجيل سريع وإعداد جهات الاتصال الموثوقة منذ الدقيقة الأولى.',
+          scr2Title: '2. الرئيسية والمفضلة',
+          scr2Desc: 'الكلية، المحطة أو المنزل: اطلب رحلتك بلمسة واحدة.',
+          scr3Title: '3. عروض مباشرة',
+          scr3Desc: 'قارن الثمن والتقييم ومدة وصول كل سائق في نفس اللحظة.',
+          scr4Title: '4. الملف واللوحة',
+          scr4Desc: 'تحقق من السائق والسيارة ورقم اللوحة المغربية قبل الركوب.',
+          scr5Title: '5. درع الأمان أثناء الرحلة',
+          scr5Desc: 'جميع أدوات الحماية تبقى ظاهرة طوال الطريق.',
+          vidEyebrow: 'فيلم الحملة',
+          vidTitle: '40 ثانية تغيّر طريقة تنقّلك.',
+          vidSub: 'من باب الكلية حتى باب المنزل: اكتشف تجربة مصممة للشباب في المغرب.',
+          sbBadge: 'معاينة الحملة · الدار البيضاء 22:30',
+          vidOverlayTitle: 'شاهد فيلم « تنقّل بثقة »',
+          vidOverlaySub: '0:40 · الفرنسية والعربية',
+          vidPlay: 'تشغيل',
+          vidPause: 'إيقاف',
+          vidMute: 'الصوت',
+          howEyebrow: 'بسيط وواضح',
+          howTitle: 'كيف يعمل التطبيق في 3 خطوات.',
+          step1Title: 'اقترح ثمنك',
+          step1Desc: 'حدّد نقطة الانطلاق والوجهة والمبلغ الذي يناسبك نقداً أو بالبطاقة.',
+          step2Title: 'اختر سائقك',
+          step2Desc: 'قارن العروض خلال ثوانٍ حسب التقييم ونوع السيارة ووقت الوصول.',
+          step3Title: 'تنقّل براحة بال',
+          step3Desc: 'تأكد من اللوحة قبل الركوب وشارك مسارك مباشرة مع عائلتك.',
+          voicesEyebrow: 'آراء الشباب',
+          voicesTitle: 'يتنقلون اليوم بكل اطمئنان.',
+          metric1: 'الرضا عن الشعور بالأمان',
+          metric2: 'لوصول أولى العروض',
+          metric3: 'ملفات سائقين موثّقة',
+          v1Quote: '« عندما أتأخر في الكلية بالدار البيضاء أشارك الرابط فوراً مع والدتي على واتساب، فترى اللوحة والمسار مباشرة ويطمئن الجميع. »',
+          v1Role: 'طالبة في التدبير · الدار البيضاء',
+          v2Quote: '« صباحاً للحاق بالقطار في الرباط أكدال، أختار السائق الأقرب خلال دقيقتين وصاحب أعلى تقييم. »',
+          v2Role: 'محلل شاب · الرباط',
+          v3Quote: '« بميزانية الطالب، اقتراح 18 أو 20 درهماً دون مفاجآت عند الوصول يغيّر كل شيء. »',
+          v3Role: 'طالبة تصميم · مراكش',
+          v4Quote: '« تنبيه الرحلات الليلية وشارة الهوية الموثّقة يمنحان إحساساً حقيقياً بالجدية والأمان. »',
+          v4Role: 'مهندس برمجيات · طنجة',
+          faqEyebrow: 'أسئلة شائعة',
+          faqTitle: 'كل ما تريد معرفته قبل الركوب.',
+          q1: 'كيف يتم التحقق من السائقين قبل رحلتهم الأولى؟',
+          a1: 'يقدّم كل سائق بطاقة التعريف ورخصة السياقة والبطاقة الرمادية وشهادة التأمين السارية، مع تحقق دوري بالصورة.',
+          q2: 'كيف تعمل ميزة اقتراح والتفاوض على الثمن؟',
+          a2: 'يعرض التطبيق ثمناً مقترحاً حسب المسافة، وتقترح أنت مبلغك ليقبله السائقون أو يقترحوا عرضاً مضاداً. الثمن المتفق عليه نهائي.',
+          q3: 'هل يمكنني الدفع نقداً أو بالبطاقة البنكية؟',
+          a3: 'نعم، تختار طريقة الدفع نقداً أو بالبطاقة قبل إرسال الطلب ليصلك الرد من السائقين المناسبين.',
+          q4: 'ماذا أفعل إذا اختلفت اللوحة أو السيارة عن التطبيق؟',
+          a4: 'لا تركب أبداً إذا اختلف رقم اللوحة أو اللون. ألغِ الرحلة مجاناً وأبلغ فريق الأمان فوراً.',
+          q5: 'في أي مدن مغربية تتوفر هذه التجربة؟',
+          a5: 'التجربة مصممة لأهم المدن الجامعية والحضرية في المغرب: الدار البيضاء، الرباط-سلا، مراكش، طنجة، فاس وأكادير.',
+          q6: 'كيف أتواصل مع الدعم في حالة الطوارئ أو نسيان غرض؟',
+          a6: 'زر SOS يربطك فوراً بالمساعدة وجهات اتصالك الموثوقة أثناء الرحلة، كما يبقى الدعم متاحاً على مدار الساعة.',
+          finalEyebrow: 'مستعد للانطلاق؟',
+          finalTitle: 'رحلتك. ثمنك. راحة بالك.',
+          finalSub: 'انضم إلى الجيل الجديد من التنقل الحضري في المغرب وحافظ على تحكمك في كل مشوار.',
+          footerDisclaimer: 'مفهوم إعادة تصميم مستقل، غير تابع رسمياً لـ inDrive',
+          modEyebrow: 'تطبيق الهاتف',
+          modTitle: 'امسح الرمز للانطلاق.',
+          modDesc: 'وجّه كاميرا هاتفك نحو رمز QR للوصول إلى نسخة الهاتف (iOS و Android).',
+          modQrTitle: 'inDrive المغرب · v2.6',
+          modQrSub: 'iOS 15+ و Android 10+ · مجاني',
+          modSimBtn: 'جرّب المحاكي',
+          modCloseBtn: 'إغلاق'
+        }
+      };
+
+      let currentLang = 'fr';
+      const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.fr[key] || key;
+
+      /* =======================================================================
+         2. TOAST NOTIFICATION & HELPERS
+         ======================================================================= */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      /* =======================================================================
+         3. CURSEUR PERSONNALISÉ & BOUTONS MAGNÉTIQUES
+         ======================================================================= */
+      const dot = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+          document.body.classList.add('cursor-active');
+          dot.style.left = mx + 'px';
+          dot.style.top = my + 'px';
+        }, { passive: true });
+
+        (function followRing() {
+          rx += (mx - rx) * 0.18;
+          ry += (my - ry) * 0.18;
+          ring.style.left = rx + 'px';
+          ring.style.top = ry + 'px';
+          requestAnimationFrame(followRing);
+        })();
+
+        document.querySelectorAll('a, button, select, input, .flip-card').forEach((el) => {
+          el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+          el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+      }
+
+      document.querySelectorAll('.magnetic').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
+          btn.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+        btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+      });
+
+      /* =======================================================================
+         4. NAVBAR SCROLL & MENU MOBILE
+         ======================================================================= */
+      const navbar = document.getElementById('navbar');
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 24);
+      }, { passive: true });
+
+      function toggleMobile(force) {
+        const open = typeof force === 'boolean' ? force : !mobileMenu.classList.contains('open');
+        mobileMenu.classList.toggle('open', open);
+        burgerBtn.setAttribute('aria-expanded', String(open));
+      }
+      burgerBtn.addEventListener('click', () => toggleMobile());
+      mobileMenu.querySelectorAll('a, button').forEach((el) => {
+        el.addEventListener('click', () => toggleMobile(false));
+      });
+
+      /* =======================================================================
+         5. HERO PARALLAX & LIVE OFFERS FEED
+         ======================================================================= */
+      const heroPhone = document.getElementById('heroPhone');
+      heroPhone.addEventListener('mousemove', (e) => {
+        const r = heroPhone.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width - 0.5) * 10;
+        const y = ((e.clientY - r.top) / r.height - 0.5) * -10;
+        heroPhone.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+      });
+      heroPhone.addEventListener('mouseleave', () => { heroPhone.style.transform = ''; });
+
+      const heroOffersData = [
+        { name: 'Yassine', rating: '4,94', car: 'Dacia Logan', eta: 3, price: '24 DH' },
+        { name: 'Salma', rating: '4,98', car: 'Renault Clio', eta: 4, price: '24 DH' },
+        { name: 'Omar', rating: '4,89', car: 'Hyundai i10', eta: 2, price: '26 DH' },
+        { name: 'Karim', rating: '4,91', car: 'Skoda Fabia', eta: 5, price: '24 DH' }
+      ];
+      let heroIdx = 0;
+      const heroFeed = document.getElementById('heroOfferFeed');
+
+      function renderHeroFeed() {
+        const slice = [
+          heroOffersData[heroIdx % heroOffersData.length],
+          heroOffersData[(heroIdx + 1) % heroOffersData.length]
+        ];
+        const minLabel = currentLang === 'ar' ? 'د' : 'min';
+        const verifiedLabel = currentLang === 'ar' ? 'موثّق' : 'vérifié';
+        heroFeed.innerHTML = slice.map((o) => `
+          <div class="mini-offer">
+            <span class="mini-av">${o.name[0]}</span>
+            <div class="mini-info">
+              <b>${o.name} · ★ ${o.rating}</b>
+              <small>${o.car} · ${o.eta} ${minLabel} · ${verifiedLabel}</small>
+            </div>
+            <span class="mini-price">${o.price}</span>
+          </div>
+        `).join('');
+      }
+      renderHeroFeed();
+      setInterval(() => {
+        heroIdx++;
+        renderHeroFeed();
+      }, 3600);
+
+      /* =======================================================================
+         6. FLIP CARDS (TACTILE & CLAVIER)
+         ======================================================================= */
+      document.querySelectorAll('.flip-card').forEach((card) => {
+        card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            card.classList.toggle('is-flipped');
+          }
+        });
+      });
+
+      /* =======================================================================
+         7. CENTRE DE SÉCURITÉ INTERACTIF
+         ======================================================================= */
+      let activeSafety = 'verify';
+      let trustedState = { Maman: true, Yassine: true, Salma: false };
+      let nightChecked = false;
+      const safetyStage = document.getElementById('safetyStage');
+
+      function renderSafetyStage() {
+        const isAr = currentLang === 'ar';
+        if (activeSafety === 'verify') {
+          safetyStage.innerHTML = `
+            <div>
+              <span class="stage-badge">✓ ${isAr ? 'تحقق مزدوج' : 'Double vérification avant embarquement'}</span>
+              <h3 style="font-size:1.5rem;margin-bottom:10px">${isAr ? 'قارن اللوحة والسيارة في ثانيتين' : 'Compare la plaque et le véhicule en 2 secondes'}</h3>
+              <p style="color:var(--muted);margin-bottom:20px">${isAr ? 'قبل فتح الباب، يظهر لك اسم السائق وصورته وطراز السيارة ورقم اللوحة المغربية بوضوح.' : 'Avant même d’ouvrir la portière, tu vois la photo vérifiée du conducteur, le modèle exact et sa plaque marocaine.'}</p>
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--surface-2);padding:16px;border-radius:18px">
+                <span class="offer-av">Y</span>
+                <div style="flex:1;min-width:160px">
+                  <b>Yassine B. · ★ 4,94</b>
+                  <small style="display:block;color:var(--muted)">Dacia Logan ${isAr ? 'بيضاء' : 'Blanche'} · 1 420 ${isAr ? 'رحلة' : 'courses'}</small>
+                </div>
+                <span class="plate-box">48213-A-6</span>
+              </div>
+            </div>
+            <p style="font-size:0.84rem;color:var(--lime);margin-top:16px">✓ ${isAr ? 'الوثائق سارية ومطابقة' : 'Permis, assurance et carte grise validés'}</p>
+          `;
+        } else if (activeSafety === 'share') {
+          safetyStage.innerHTML = `
+            <div>
+              <span class="stage-badge">● ${isAr ? 'رابط GPS مباشر' : 'Lien GPS chiffré en direct'}</span>
+              <h3 style="font-size:1.5rem;margin-bottom:10px">${isAr ? 'أرسل مسارك إلى عائلتك بلمسة' : 'Envoie ton trajet à tes proches en un tap'}</h3>
+              <p style="color:var(--muted);margin-bottom:20px">${isAr ? 'يتابع أحباؤك موقعك لحظة بلحظة واسم السائق ورقم اللوحة حتى وصولك.' : 'Tes proches suivent ta position en temps réel, l’identité du conducteur et l’heure d’arrivée estimée.'}</p>
+              <div style="background:var(--surface-2);padding:16px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                <code style="color:var(--lime);font-size:0.86rem;direction:ltr">indrive.ma/live/CASA-8492</code>
+                <button type="button" class="btn btn-lime" style="padding:10px 18px;font-size:0.86rem" id="copyTrackBtn">${isAr ? 'نسخ الرابط' : 'Copier le lien'}</button>
+              </div>
+            </div>
+            <p style="font-size:0.84rem;color:var(--muted);margin-top:16px">${isAr ? 'يعمل مباشرة عبر واتساب أو SMS.' : 'Compatible WhatsApp, SMS et navigateur sans installation.'}</p>
+          `;
+          document.getElementById('copyTrackBtn').addEventListener('click', () => {
+            const msg = isAr ? 'تم نسخ رابط التتبع المباشر ✓' : 'Lien de suivi GPS copié ✓';
+            if (navigator.clipboard) navigator.clipboard.writeText('https://indrive.ma/live/CASA-8492').catch(() => {});
+            showToast(msg);
+          });
+        } else if (activeSafety === 'sos') {
+          safetyStage.innerHTML = `
+            <div>
+              <span class="stage-badge" style="color:#FF8A7E;background:rgba(255,93,77,0.15)">SOS · 24/7</span>
+              <h3 style="font-size:1.5rem;margin-bottom:10px">${isAr ? 'اضغط مطوّلاً ثانيتين للتجربة' : 'Maintiens 2 secondes pour tester l’alerte'}</h3>
+              <p style="color:var(--muted);margin-bottom:20px">${isAr ? 'الضغط المطوّل يمنع أي تشغيل بالخطأ داخل الجيب ويُعلم فريق الأمان وجهات اتصالك فوراً.' : 'Le maintien de 2 secondes évite tout déclenchement accidentel dans ta poche tout en restant accessible à ton pouce.'}</p>
+              <button type="button" class="sos-hold-btn" id="sosHoldBtn">
+                <span class="sos-hold-fill" id="sosHoldFill"></span>
+                <span id="sosHoldLabel">${isAr ? 'اضغط مطوّلاً 2 ثانية · تجربة SOS' : 'Maintenir 2 s · Démo SOS'}</span>
+              </button>
+            </div>
+            <p style="font-size:0.84rem;color:var(--muted);margin-top:16px">${isAr ? 'محاكاة آمنة: لن يتم إرسال أي اتصال حقيقي.' : 'Simulation sécurisée : aucun appel réel n’est déclenché.'}</p>
+          `;
+          bindSosHold();
+        } else if (activeSafety === 'night') {
+          safetyStage.innerHTML = `
+            <div>
+              <span class="stage-badge">🌙 ${isAr ? 'وضع السهر 22:00 - 05:00' : 'Mode Nocturne 22h00 – 05h00'}</span>
+              <h3 style="font-size:1.5rem;margin-bottom:10px">${isAr ? 'تأكيد الاطمئنان أثناء الرحلات الليلية' : 'Check-in proactif sur tes trajets de nuit'}</h3>
+              <p style="color:var(--muted);margin-bottom:20px">${isAr ? 'إذا توقفت السيارة بشكل غير معتاد ليلاً، يسألك التطبيق بلمسة واحدة إن كان كل شيء بخير.' : 'En cas d’arrêt inhabituel ou de détour après 22h, une notification silencieuse te demande si tout va bien.'}</p>
+              <div style="background:var(--surface-2);padding:18px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+                <div>
+                  <b>${isAr ? 'هل كل شيء على ما يرام؟' : 'Tout se passe bien sur ton trajet ?'}</b>
+                  <small style="display:block;color:var(--muted)">${nightChecked ? (isAr ? 'تم تأكيد الأمان ✓' : 'Statut confirmé ✓') : (isAr ? 'في انتظار ردك...' : 'En attente de confirmation...')}</small>
+                </div>
+                <button type="button" class="btn btn-lime" style="padding:10px 18px;font-size:0.86rem" id="nightOkBtn">
+                  ${nightChecked ? (isAr ? '✓ أنا بخير' : '✓ Tout va bien') : (isAr ? 'تأكيد الأمان' : 'Oui, tout va bien')}
+                </button>
+              </div>
+            </div>
+            <p style="font-size:0.84rem;color:var(--muted);margin-top:16px">${isAr ? 'في حال عدم الرد، يتم تنبيه جهة اتصالك الموثوقة.' : 'Sans réponse sous 60 s, ton contact de confiance est prévenu.'}</p>
+          `;
+          document.getElementById('nightOkBtn').addEventListener('click', () => {
+            nightChecked = true;
+            renderSafetyStage();
+            showToast(isAr ? 'تم إرسال إشعار الاطمئنان ✓' : 'Statut rassurant envoyé à tes proches ✓');
+          });
+        } else {
+          const names = Object.keys(trustedState);
+          safetyStage.innerHTML = `
+            <div>
+              <span class="stage-badge">👨‍👩‍👧 ${isAr ? 'حتى 5 مقربين' : 'Jusqu’à 5 proches de confiance'}</span>
+              <h3 style="font-size:1.5rem;margin-bottom:10px">${isAr ? 'اختر من يتلقى مسارك تلقائياً' : 'Choisis qui reçoit ton trajet automatiquement'}</h3>
+              <div style="margin-top:16px">
+                ${names.map((n) => `
+                  <div class="contact-row">
+                    <b>${n}</b>
+                    <button type="button" class="toggle-pill ${trustedState[n] ? 'active' : ''}" data-contact="${n}">
+                      ${trustedState[n] ? (isAr ? 'مفعّل' : 'Actif') : (isAr ? 'إضافة' : 'Activer')}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <p style="font-size:0.84rem;color:var(--muted);margin-top:12px">${isAr ? 'مشاركة تلقائية للرحلات الليلية.' : 'Partage automatique activable pour les courses après 21h.'}</p>
+          `;
+          safetyStage.querySelectorAll('[data-contact]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const name = b.dataset.contact;
+              trustedState[name] = !trustedState[name];
+              renderSafetyStage();
+            });
+          });
+        }
+      }
+
+      function bindSosHold() {
+        const btn = document.getElementById('sosHoldBtn');
+        const fill = document.getElementById('sosHoldFill');
+        const lbl = document.getElementById('sosHoldLabel');
+        if (!btn) return;
+        let start = 0, rafId = null;
+        const isAr = currentLang === 'ar';
+        const doneText = isAr ? '✓ تم تفعيل تنبيه التجربة بنجاح' : '✓ Alerte démo déclenchée (simulation)';
+        const idleText = isAr ? 'اضغط مطوّلاً 2 ثانية · تجربة SOS' : 'Maintenir 2 s · Démo SOS';
+
+        function step() {
+          const pct = Math.min(1, (performance.now() - start) / 2000);
+          fill.style.width = (pct * 100) + '%';
+          if (pct >= 1) {
+            lbl.textContent = doneText;
+            if (navigator.vibrate) navigator.vibrate(180);
+            return;
+          }
+          rafId = requestAnimationFrame(step);
+        }
+
+        btn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          start = performance.now();
+          lbl.textContent = isAr ? 'واصل الضغط...' : 'Maintiens encore...';
+          rafId = requestAnimationFrame(step);
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => {
+          btn.addEventListener(ev, () => {
+            cancelAnimationFrame(rafId);
+            if (fill.style.width !== '100%') {
+              fill.style.width = '0%';
+              lbl.textContent = idleText;
+            }
+          });
+        });
+      }
+
+      document.getElementById('safetyTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('[data-safety]');
+        if (!tab) return;
+        activeSafety = tab.dataset.safety;
+        document.querySelectorAll('#safetyTabs .safety-tab').forEach((b) => {
+          b.setAttribute('aria-selected', String(b === tab));
+        });
+        renderSafetyStage();
+      });
+      renderSafetyStage();
+
+      /* =======================================================================
+         8. SIMULATEUR DE PRIX & NÉGOCIATION EN DIRECT
+         ======================================================================= */
+      const ROUTES = [
+        { km: '6,4 km', sug: 30, min: 18, max: 50 },
+        { km: '4,8 km', sug: 24, min: 15, max: 42 },
+        { km: '3,9 km', sug: 20, min: 12, max: 36 },
+        { km: '5,2 km', sug: 26, min: 15, max: 45 },
+        { km: '4,5 km', sug: 22, min: 14, max: 38 }
+      ];
+      const DRIVERS = [
+        { name: 'Yassine B.', rating: '4,94', car: 'Dacia Logan', plate: '48213-A-6', eta: 3, mult: 0.94 },
+        { name: 'Salma K.', rating: '4,98', car: 'Renault Clio', plate: '12057-B-1', eta: 4, mult: 1.0 },
+        { name: 'Omar T.', rating: '4,87', car: 'Hyundai i10', plate: '30981-D-6', eta: 2, mult: 0.88 },
+        { name: 'Karim E.', rating: '4,92', car: 'Skoda Fabia', plate: '77402-H-4', eta: 6, mult: 1.08 }
+      ];
+
+      let routeIdx = 0;
+      let payMode = 'cash';
+      let acceptedDriver = null;
+
+      const routeSelect = document.getElementById('routeSelect');
+      const priceSlider = document.getElementById('priceSlider');
+      const priceDisplay = document.getElementById('priceDisplay');
+      const suggestedDisplay = document.getElementById('suggestedDisplay');
+      const routeKmEl = document.getElementById('routeKm');
+      const chanceBar = document.getElementById('chanceBar');
+      const chanceText = document.getElementById('chanceText');
+      const driverOffersEl = document.getElementById('driverOffers');
+
+      function updateSimulator(resetSlider) {
+        const r = ROUTES[routeIdx];
+        if (resetSlider) {
+          priceSlider.min = r.min;
+          priceSlider.max = r.max;
+          priceSlider.value = r.sug;
+          acceptedDriver = null;
+        }
+        const val = Number(priceSlider.value);
+        const fillPct = ((val - Number(priceSlider.min)) / (Number(priceSlider.max) - Number(priceSlider.min))) * 100;
+        priceSlider.style.setProperty('--fill', fillPct + '%');
+
+        routeKmEl.textContent = r.km;
+        suggestedDisplay.textContent = r.sug + ' DH';
+        priceDisplay.textContent = val;
+
+        const ratio = val / r.sug;
+        const chance = Math.round(Math.max(8, Math.min(98, (ratio - 0.58) * 165)));
+        chanceBar.style.width = chance + '%';
+        chanceBar.style.background = chance < 35 ? '#FF5D4D' : chance < 65 ? '#F5B83D' : '#C1F11D';
+        chanceText.textContent = chance + ' %';
+
+        const isAr = currentLang === 'ar';
+        if (acceptedDriver) {
+          driverOffersEl.innerHTML = `
+            <div class="ride-confirmed">
+              <span class="stage-badge">✓ ${isAr ? 'تم تأكيد رحلتك' : 'Course confirmée'}</span>
+              <h3 style="font-size:1.35rem;margin-bottom:6px">${acceptedDriver.name} ${isAr ? 'في الطريق إليك' : 'est en route'} (${acceptedDriver.eta} min)</h3>
+              <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px">${acceptedDriver.car} · ${isAr ? 'الثمن المتفق عليه :' : 'Tarif fixé :'} <strong style="color:var(--lime)">${acceptedDriver.finalPrice} DH</strong> (${payMode === 'cash' ? (isAr ? 'نقداً' : 'Espèces') : (isAr ? 'بطاقة' : 'Carte')})</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                <span class="plate-box">${acceptedDriver.plate}</span>
+                <button type="button" class="btn btn-glass" style="padding:9px 16px;font-size:0.84rem" id="resetSimBtn">${isAr ? 'محاكاة جديدة' : 'Nouvelle simulation'}</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('resetSimBtn').addEventListener('click', () => {
+            acceptedDriver = null;
+            updateSimulator(false);
+          });
+          return;
+        }
+
+        const offers = DRIVERS.map((d) => {
+          const minAccepted = Math.round(r.sug * d.mult);
+          if (val >= minAccepted) return { ...d, finalPrice: val, exact: true };
+          if (val >= minAccepted * 0.78) return { ...d, finalPrice: minAccepted, exact: false };
+          return null;
+        }).filter(Boolean);
+
+        if (!offers.length) {
+          driverOffersEl.innerHTML = `
+            <div style="padding:28px;text-align:center;border:1px dashed var(--border);border-radius:18px;color:var(--muted)">
+              ${isAr ? 'لا يوجد سائق بهذا الثمن حالياً. ارفع اقتراحك قليلاً!' : 'Aucun conducteur à ce montant pour le moment. Monte légèrement ton offre !'}
+            </div>
+          `;
+          return;
+        }
+
+        driverOffersEl.innerHTML = offers.map((o, idx) => `
+          <div class="offer-card ${o.exact ? 'match' : ''}">
+            <div class="offer-driver">
+              <span class="offer-av">${o.name[0]}</span>
+              <div class="offer-meta">
+                <b>${o.name} · ★ ${o.rating}</b>
+                <small>${o.car} · ${o.eta} min · ${o.exact ? (isAr ? 'يقبل ثمنك' : 'accepte ton prix') : (isAr ? 'عرض مضاد' : 'contre-propose')}</small>
+              </div>
+            </div>
+            <div class="offer-right">
+              <span class="offer-amount ${o.exact ? '' : 'counter'}">${o.finalPrice} DH</span>
+              <button type="button" class="accept-btn" data-offer-idx="${idx}">${isAr ? 'اختيار' : 'Choisir'}</button>
+            </div>
+          </div>
+        `).join('');
+
+        driverOffersEl.querySelectorAll('[data-offer-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            acceptedDriver = offers[Number(btn.dataset.offerIdx)];
+            updateSimulator(false);
+            showToast(isAr ? 'تم اختيار السائق بنجاح ✓' : 'Conducteur sélectionné ✓');
+          });
+        });
+      }
+
+      routeSelect.addEventListener('change', () => {
+        routeIdx = Number(routeSelect.value);
+        updateSimulator(true);
+      });
+      priceSlider.addEventListener('input', () => {
+        acceptedDriver = null;
+        updateSimulator(false);
+      });
+      document.getElementById('payToggle').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-pay]');
+        if (!b) return;
+        payMode = b.dataset.pay;
+        document.querySelectorAll('#payToggle .pay-pill').forEach((p) => {
+          p.setAttribute('aria-pressed', String(p === b));
+        });
+        updateSimulator(false);
+      });
+      updateSimulator(true);
+
+      /* =======================================================================
+         9. APP TOUR CAROUSEL (5 ÉCRANS)
+         ======================================================================= */
+      const tourTrack = document.getElementById('tourTrack');
+      const tourSlides = [...tourTrack.querySelectorAll('.tour-slide')];
+      const tourDots = document.getElementById('tourDots');
+      let slideIdx = 0;
+
+      tourDots.innerHTML = tourSlides.map((_, i) => `<button type="button" class="tour-dot ${i === 0 ? 'active' : ''}" data-slide="${i}" aria-label="Écran ${i + 1}"></button>`).join('');
+
+      function goSlide(idx) {
+        slideIdx = (idx + tourSlides.length) % tourSlides.length;
+        tourSlides.forEach((s, i) => s.classList.toggle('active', i === slideIdx));
+        tourDots.querySelectorAll('.tour-dot').forEach((d, i) => d.classList.toggle('active', i === slideIdx));
+
+        const visibleCount = window.innerWidth <= 620 ? 1 : window.innerWidth <= 960 ? 2 : 3;
+        const maxShift = Math.max(0, tourSlides.length - visibleCount);
+        const shiftIdx = Math.min(slideIdx, maxShift);
+        const slideWidth = tourSlides[0].offsetWidth + 20;
+        const dirSign = document.documentElement.dir === 'rtl' ? 1 : -1;
+        tourTrack.style.transform = `translateX(${dirSign * shiftIdx * slideWidth}px)`;
+      }
+
+      document.getElementById('tourPrev').addEventListener('click', () => goSlide(slideIdx - 1));
+      document.getElementById('tourNext').addEventListener('click', () => goSlide(slideIdx + 1));
+      tourDots.addEventListener('click', (e) => {
+        const d = e.target.closest('[data-slide]');
+        if (d) goSlide(Number(d.dataset.slide));
+      });
+      window.addEventListener('resize', () => goSlide(slideIdx));
+
+      /* =======================================================================
+         10. LECTEUR VIDÉO CINÉMATIQUE (<video src="promo.mp4"> + FALLBACK)
+         ======================================================================= */
+      const video = document.getElementById('promoVideo');
+      const videoOverlay = document.getElementById('videoOverlay');
+      const videoFallback = document.getElementById('videoFallback');
+      const sbText = document.getElementById('sbText');
+      const bigPlayBtn = document.getElementById('bigPlayBtn');
+      const barPlayBtn = document.getElementById('barPlayBtn');
+      const muteBtn = document.getElementById('muteBtn');
+      const videoBarFill = document.getElementById('videoBarFill');
+      const videoTime = document.getElementById('videoTime');
+
+      let useFallbackStory = false;
+      let sbTimer = null;
+      let sbSec = 0;
+
+      const SB_SCENES = {
+        fr: [
+          '01. Sara sort de la bibliothèque et propose son tarif : 22 DH.',
+          '02. Trois conducteurs vérifiés répondent en moins de 15 secondes.',
+          '03. Elle vérifie la plaque 48213-A-6 et partage son trajet GPS.',
+          '04. Arrivée sereine à la maison. Roule en confiance.'
+        ],
+        ar: [
+          '01. سارة تخرج من المكتبة وتقترح ثمنها: 22 درهماً.',
+          '02. ثلاثة سائقين موثّقين يردّون في أقل من 15 ثانية.',
+          '03. تتحقق من اللوحة 48213-A-6 وتشارك مسارها المباشر.',
+          '04. وصول مطمئن إلى المنزل. تنقّل بثقة.'
+        ]
+      };
+
+      video.addEventListener('error', () => { useFallbackStory = true; });
+
+      function startFallbackPlayback() {
+        useFallbackStory = true;
+        videoOverlay.classList.add('hidden');
+        videoFallback.classList.add('active');
+        barPlayBtn.textContent = t('vidPause');
+        clearInterval(sbTimer);
+        sbTimer = setInterval(() => {
+          sbSec++;
+          if (sbSec > 40) {
+            sbSec = 0;
+            clearInterval(sbTimer);
+            sbTimer = null;
+            videoFallback.classList.remove('active');
+            videoOverlay.classList.remove('hidden');
+            barPlayBtn.textContent = t('vidPlay');
+            videoBarFill.style.width = '0%';
+            videoTime.textContent = '00:00 / 00:40';
+            return;
+          }
+          const scenes = SB_SCENES[currentLang] || SB_SCENES.fr;
+          sbText.textContent = scenes[Math.min(3, Math.floor(sbSec / 10))];
+          videoBarFill.style.width = ((sbSec / 40) * 100) + '%';
+          videoTime.textContent = `00:${String(sbSec).padStart(2, '0')} / 00:40`;
+        }, 1000);
+      }
+
+      function toggleVideoPlayback() {
+        if (useFallbackStory) {
+          if (sbTimer) {
+            clearInterval(sbTimer);
+            sbTimer = null;
+            barPlayBtn.textContent = t('vidPlay');
+          } else {
+            startFallbackPlayback();
+          }
+          return;
+        }
+        if (video.paused) {
+          video.play().then(() => {
+            videoOverlay.classList.add('hidden');
+            barPlayBtn.textContent = t('vidPause');
+          }).catch(() => startFallbackPlayback());
+        } else {
+          video.pause();
+          barPlayBtn.textContent = t('vidPlay');
+        }
+      }
+
+      bigPlayBtn.addEventListener('click', toggleVideoPlayback);
+      barPlayBtn.addEventListener('click', toggleVideoPlayback);
+      muteBtn.addEventListener('click', () => {
+        video.muted = !video.muted;
+        showToast(video.muted ? '🔇' : '🔊');
+      });
+      video.addEventListener('timeupdate', () => {
+        if (!video.duration) return;
+        const pct = (video.currentTime / video.duration) * 100;
+        videoBarFill.style.width = pct + '%';
+        const cur = Math.floor(video.currentTime);
+        videoTime.textContent = `00:${String(cur).padStart(2, '0')} / 00:${String(Math.floor(video.duration)).padStart(2, '0')}`;
+      });
+
+      /* =======================================================================
+         11. FAQ ACCORDION, REVEAL & COMPTEURS ANIMÉS
+         ======================================================================= */
+      document.querySelectorAll('.faq-q').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const ans = item.querySelector('.faq-a');
+          const willOpen = !item.classList.contains('open');
+          document.querySelectorAll('.faq-item.open').forEach((other) => {
+            other.classList.remove('open');
+            other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+            other.querySelector('.faq-a').style.maxHeight = '0px';
+          });
+          if (willOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+            ans.style.maxHeight = ans.scrollHeight + 'px';
+          }
+        });
+      });
+
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
+
+      const counterObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseFloat(el.dataset.target);
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const start = performance.now();
+          const dur = 1200;
+          function tick(now) {
+            const p = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (target * eased).toFixed(decimals).replace('.', currentLang === 'fr' ? ',' : '.');
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          counterObs.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('.counter').forEach((c) => counterObs.observe(c));
+
+      /* =======================================================================
+         12. MODALE DE TÉLÉCHARGEMENT (VERSION PROPRE & SANS DOUBLONS)
+         ======================================================================= */
+      const modal = document.getElementById('downloadModal');
+      const modalCloseX = document.getElementById('modalCloseX');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalGoSim = document.getElementById('modalGoSim');
+      let lastTrigger = null;
+
+      function openModal(trigger) {
+        lastTrigger = trigger || null;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        modalCloseX.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll('.open-download').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn));
+      });
+      modalCloseX.addEventListener('click', closeModal);
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalGoSim.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (modal.classList.contains('open')) closeModal();
+          if (mobileMenu.classList.contains('open')) toggleMobile(false);
+        }
+      });
+
+      /* =======================================================================
+         13. BASCULE BILINGUE FR / العربية (RTL)
+         ======================================================================= */
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const isAr = lang === 'ar';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const val = t(el.dataset.i18n);
+          if (val) el.textContent = val;
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const val = t(el.dataset.i18nHtml);
+          if (val) el.innerHTML = val;
+        });
+
+        const nextLabel = isAr ? 'Français' : 'العربية';
+        document.getElementById('langToggle').textContent = nextLabel;
+        document.getElementById('footerLangToggle').textContent = nextLabel;
+
+        renderHeroFeed();
+        renderSafetyStage();
+        updateSimulator(false);
+        goSlide(slideIdx);
+      }
+
+      document.getElementById('langToggle').addEventListener('click', () => {
+        applyLanguage(currentLang === 'fr' ? 'ar' : 'fr');
+      });
+      document.getElementById('footerLangToggle').addEventListener('click', () => {
+        applyLanguage(currentLang === 'fr' ? 'ar' : 'fr');
+      });
+
+      applyLanguage('fr');
+    })();
+  </script>
+</body>
+</html>
